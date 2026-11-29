@@ -177,7 +177,7 @@ export const ApplicationTracker: React.FC<ApplicationTrackerProps> = ({
       Closed: 'bg-stone-100 text-ink-muted border-stone-200',
     };
     return (
-      <span className={`px-2 py-0.5 rounded text-[11px] font-medium border font-mono ${styles[status]}`}>
+      <span className={`px-2.5 py-1 rounded-md text-xs font-semibold border font-mono ${styles[status]}`}>
         {status}
       </span>
     );
@@ -186,44 +186,44 @@ export const ApplicationTracker: React.FC<ApplicationTrackerProps> = ({
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Header and Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-stone-line">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-stone-line">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-2xl font-serif-title font-semibold text-ink-primary">
+          <div className="flex items-center gap-3">
+            <h2 className="text-2xl sm:text-3xl font-serif-title font-semibold text-ink-primary">
               My Applications
             </h2>
-            <span className="wispr-pill bg-teal-50 text-teal-800 border-teal-200 text-[11px] font-mono">
+            <span className="wispr-pill bg-teal-50 text-teal-800 border-teal-200 text-xs sm:text-sm font-mono font-semibold px-3 py-1">
               {applications.length} Tracked
             </span>
           </div>
-          <p className="text-xs text-ink-secondary mt-1">
+          <p className="text-sm text-ink-secondary mt-1.5 leading-relaxed">
             <strong>Your tracker is saved in this browser.</strong> Export a backup to CSV or JSON if you want to keep it elsewhere.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <button
             onClick={() => exportApplicationsToCSV(applications)}
             disabled={applications.length === 0}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-line bg-white hover:bg-stone-hover text-xs font-medium text-ink-secondary shadow-subtle transition-all cursor-pointer disabled:opacity-40"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-stone-line bg-white hover:bg-stone-hover text-xs sm:text-sm font-medium text-ink-secondary shadow-subtle transition-all cursor-pointer disabled:opacity-40"
             title="Export CSV (with formula injection escaping)"
           >
-            <FileSpreadsheet className="w-3.5 h-3.5 text-teal-700" />
+            <FileSpreadsheet className="w-4 h-4 text-teal-700" />
             <span>Export CSV</span>
           </button>
 
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-medium shadow-sm transition-all cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold shadow-subtle hover:shadow-card transition-all cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-4 h-4" />
             <span>Add Application</span>
           </button>
         </div>
       </div>
 
       {notification && (
-        <div className="text-xs py-2 px-3.5 bg-teal-50 border border-teal-200 text-teal-900 rounded-lg flex items-center justify-between shadow-subtle animate-fade-in">
+        <div className="text-sm py-2.5 px-4 bg-teal-50 border border-teal-200 text-teal-900 rounded-xl flex items-center justify-between shadow-subtle animate-fade-in font-medium">
           <span>{notification}</span>
           <button onClick={() => setNotification(null)} className="font-bold text-teal-700 ml-2">×</button>
         </div>
@@ -231,38 +231,38 @@ export const ApplicationTracker: React.FC<ApplicationTrackerProps> = ({
 
       {/* Due Follow-ups Alert Banner */}
       {followUpSummary.dueTodayOrOverdue.length > 0 && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50/90 p-4 shadow-subtle space-y-2">
+        <div className="rounded-2xl border border-amber-300 bg-amber-50/90 p-5 shadow-subtle space-y-2.5">
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-amber-700" />
-            <h4 className="font-semibold text-xs text-amber-950 font-serif-title">
+            <Clock className="w-4.5 h-4.5 text-amber-700" />
+            <h4 className="font-semibold text-sm sm:text-base text-amber-950 font-serif-title">
               Follow-ups Due Today ({followUpSummary.dueTodayOrOverdue.length} pending)
             </h4>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
             {followUpSummary.dueTodayOrOverdue.map((item) => (
               <div
                 key={item.id}
-                className="p-2.5 bg-white/95 rounded-lg border border-amber-200 flex items-center justify-between gap-2 shadow-subtle"
+                className="p-3 bg-white/95 rounded-xl border border-amber-200 flex items-center justify-between gap-3 shadow-subtle"
               >
                 <div>
-                  <span className="font-semibold text-ink-primary block truncate max-w-[200px]">
+                  <span className="font-semibold text-sm text-ink-primary block truncate max-w-[220px]">
                     {item.name} ({item.institution})
                   </span>
-                  <span className="text-[10px] text-amber-800 block">
+                  <span className="text-xs text-amber-900 block mt-0.5">
                     Last contact: {item.lastContactDate || 'Initial email'} • Count: {item.followUpCount}
                   </span>
                 </div>
-                <div className="flex items-center gap-1 shrink-0">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     onClick={() => handleLogFollowUpSent(item)}
-                    className="px-2 py-1 rounded bg-teal-700 hover:bg-teal-800 text-white text-[10px] font-medium shadow-subtle cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold shadow-subtle cursor-pointer"
                     title="Mark follow-up email as sent and schedule next check"
                   >
                     Log Sent
                   </button>
                   <button
                     onClick={() => handleDismissReminder(item)}
-                    className="p-1 text-ink-muted hover:text-ink-primary rounded text-[10px]"
+                    className="p-1.5 text-ink-muted hover:text-ink-primary rounded-lg text-xs"
                     title="Dismiss reminder"
                   >
                     Dismiss
@@ -275,48 +275,48 @@ export const ApplicationTracker: React.FC<ApplicationTrackerProps> = ({
       )}
 
       {/* Search and Status Filters */}
-      <div className="bg-white rounded-xl border border-stone-line p-3.5 shadow-subtle flex flex-col sm:flex-row gap-3 items-center justify-between text-xs">
+      <div className="bg-white rounded-2xl border border-stone-line p-4 shadow-subtle flex flex-col sm:flex-row gap-3.5 items-center justify-between text-xs sm:text-sm">
         <div className="relative w-full sm:w-80">
-          <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-ink-muted absolute left-3.5 top-3" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by faculty, lab, notes..."
-            className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-stone-line bg-[#FAF8F5] focus:bg-white text-xs outline-none"
+            className="w-full pl-10 pr-3.5 py-2 rounded-xl border border-stone-line bg-[#FAF8F5] focus:bg-white text-sm outline-none"
           />
         </div>
 
-        <div className="flex items-center gap-2.5 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0 justify-between sm:justify-end">
-          <div className="flex items-center gap-1 bg-stone-hover/80 p-0.5 rounded-lg border border-stone-line">
+        <div className="flex items-center gap-3 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0 justify-between sm:justify-end">
+          <div className="flex items-center gap-1 bg-stone-hover/80 p-1 rounded-xl border border-stone-line">
             <button
               onClick={() => setViewMode('table')}
-              className={`flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-all cursor-pointer ${
                 viewMode === 'table' ? 'bg-white text-ink-primary shadow-xs font-semibold' : 'text-ink-muted hover:text-ink-primary'
               }`}
               title="Table View"
             >
-              <List className="w-3.5 h-3.5" />
+              <List className="w-4 h-4" />
               <span>Table</span>
             </button>
             <button
               onClick={() => setViewMode('kanban')}
-              className={`flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-all cursor-pointer ${
                 viewMode === 'kanban' ? 'bg-white text-ink-primary shadow-xs font-semibold' : 'text-ink-muted hover:text-ink-primary'
               }`}
               title="Kanban Board View"
             >
-              <LayoutGrid className="w-3.5 h-3.5" />
+              <LayoutGrid className="w-4 h-4" />
               <span>Board</span>
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5">
-            <Filter className="w-3.5 h-3.5 text-ink-muted shrink-0" />
+          <div className="flex items-center gap-2">
+            <Filter className="w-4 h-4 text-ink-muted shrink-0" />
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg border border-stone-line bg-[#FAF8F5] text-xs outline-none"
+              className="px-3 py-2 rounded-xl border border-stone-line bg-[#FAF8F5] text-xs sm:text-sm outline-none font-medium"
             >
               <option value="all">All Statuses ({applications.length})</option>
               {allStatuses.map((s) => (
@@ -431,91 +431,91 @@ export const ApplicationTracker: React.FC<ApplicationTrackerProps> = ({
           })}
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-stone-line overflow-hidden shadow-subtle">
+        <div className="bg-white rounded-2xl border border-stone-line overflow-hidden shadow-subtle">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[#FAF8F5] border-b border-stone-line text-ink-secondary font-mono text-[11px]">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-[#FAF8F5] border-b border-stone-line text-ink-secondary font-mono text-xs uppercase tracking-wider font-semibold">
                 <tr>
-                  <th className="py-3 px-4">Faculty / Lab Name</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4">Route</th>
-                  <th className="py-3 px-4">Last Contact</th>
-                  <th className="py-3 px-4">Next Action / Due</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+                  <th className="py-3.5 px-4">Faculty / Lab Name</th>
+                  <th className="py-3.5 px-4">Status</th>
+                  <th className="py-3.5 px-4">Route</th>
+                  <th className="py-3.5 px-4">Last Contact</th>
+                  <th className="py-3.5 px-4">Next Action / Due</th>
+                  <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-line/70">
                 {filteredApps.map((app) => (
                   <tr key={app.id} className="hover:bg-stone-hover/50 transition-colors">
-                    <td className="py-3 px-4">
-                      <div className="font-semibold text-ink-primary">
+                    <td className="py-3.5 px-4">
+                      <div className="font-semibold text-ink-primary text-sm sm:text-base">
                         {app.name}
                       </div>
-                      <span className="text-[11px] text-ink-muted block">
+                      <span className="text-xs text-ink-muted block mt-0.5">
                         {app.institution} • {app.researchArea.slice(0, 45)}...
                       </span>
                       {app.contactEmail && (
-                        <span className="text-[10px] font-mono text-ink-faint block mt-0.5">
+                        <span className="text-xs font-mono text-ink-faint block mt-0.5">
                           {app.contactEmail}
                         </span>
                       )}
                     </td>
-                    <td className="py-3 px-4 whitespace-nowrap">
+                    <td className="py-3.5 px-4 whitespace-nowrap">
                       {getStatusBadge(app.status)}
                     </td>
-                    <td className="py-3 px-4 whitespace-nowrap">
-                      <span className="text-[11px] text-ink-secondary capitalize">
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <span className="text-xs text-ink-secondary capitalize font-medium">
                         {app.applicationRoute.replace('_', ' ')}
                       </span>
                     </td>
-                    <td className="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-ink-muted">
+                    <td className="py-3.5 px-4 whitespace-nowrap font-mono text-xs text-ink-muted">
                       {app.lastContactDate || '—'}
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3.5 px-4">
                       <div className="space-y-0.5">
-                        <span className="text-ink-primary font-medium block">
+                        <span className="text-ink-primary font-medium block text-sm">
                           {app.nextAction || '—'}
                         </span>
                         {app.nextActionDate && (
-                          <span className="text-[10px] text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 inline-block font-mono">
+                          <span className="text-xs text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 inline-block font-mono font-medium">
                             Due: {app.nextActionDate}
                           </span>
                         )}
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-right whitespace-nowrap">
-                      <div className="flex items-center justify-end gap-1.5">
+                    <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                      <div className="flex items-center justify-end gap-2">
                         {onOpenEmailStudioWithApp && (
                           <button
                             onClick={() => onOpenEmailStudioWithApp(app)}
-                            className="p-1.5 text-teal-700 hover:bg-teal-50 rounded transition-colors"
+                            className="p-1.5 text-teal-700 hover:bg-teal-50 rounded-lg transition-colors cursor-pointer"
                             title="Open in Email Studio"
                           >
-                            <Mail className="w-3.5 h-3.5" />
+                            <Mail className="w-4 h-4" />
                           </button>
                         )}
                         {['Applied', 'Follow-up sent'].includes(app.status) && (
                           <button
                             onClick={() => handleLogFollowUpSent(app)}
-                            className="p-1.5 text-teal-700 hover:bg-teal-50 rounded"
+                            className="p-1.5 text-teal-700 hover:bg-teal-50 rounded-lg transition-colors cursor-pointer"
                             title="Log follow-up email sent"
                           >
-                            <Send className="w-3.5 h-3.5" />
+                            <Send className="w-4 h-4" />
                           </button>
                         )}
                         <button
                           onClick={() => setEditingApp(app)}
-                          className="p-1.5 text-ink-muted hover:text-ink-primary rounded"
+                          className="p-1.5 text-ink-muted hover:text-ink-primary rounded-lg cursor-pointer"
                           title="Edit application details"
                         >
-                          <Edit2 className="w-3.5 h-3.5" />
+                          <Edit2 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDelete(app.id, app.name)}
-                          className="p-1.5 text-ink-muted hover:text-red-700 rounded"
+                          className="p-1.5 text-ink-muted hover:text-red-700 rounded-lg cursor-pointer"
                           title="Delete application"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
                     </td>

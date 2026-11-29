@@ -65,13 +65,13 @@ export const Header: React.FC<HeaderProps> = ({
   const info = tabTitles[currentTab] || { title: 'Winter Research Desk', subtitle: 'Undergraduate Research Portal' };
 
   return (
-    <header className="sticky top-0 z-30 bg-canvas/85 backdrop-blur-xl border-b border-stone-line px-4 sm:px-8 py-3 transition-all">
+    <header className="sticky top-0 z-30 bg-canvas/90 backdrop-blur-xl border-b border-stone-line px-4 sm:px-8 py-3.5 transition-all">
       <div className="flex items-center justify-between gap-4">
         {/* Mobile menu button and Title */}
         <div className="flex items-center gap-3">
           <button
             onClick={onToggleMobileMenu}
-            className="md:hidden p-2 text-ink-secondary hover:text-ink-primary hover:bg-stone-hover rounded-xl transition-colors"
+            className="md:hidden p-2 text-ink-secondary hover:text-ink-primary hover:bg-stone-hover rounded-xl transition-colors cursor-pointer"
             aria-label="Open navigation menu"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -80,32 +80,32 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           <div>
-            <div className="flex items-center gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-serif-title font-semibold text-ink-primary tracking-tight">
+            <div className="flex items-center gap-3">
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-serif-title font-semibold text-ink-primary tracking-tight">
                 {info.title}
               </h1>
-              <span className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium bg-teal-50 text-teal-800 border border-teal-200">
+              <span className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-teal-50 text-teal-800 border border-teal-200">
                 <span className="pulse-dot bg-teal-600 after:bg-teal-600/30 w-1.5 h-1.5" />
                 Active Season
               </span>
             </div>
-            <p className="text-xs text-ink-muted hidden sm:block">
+            <p className="text-xs sm:text-sm text-ink-muted hidden sm:block mt-0.5">
               {info.subtitle}
             </p>
           </div>
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           {/* Season Pill */}
           <div className="relative">
             {isEditingSeason ? (
-              <div className="flex items-center gap-1.5 bg-white border border-teal-600 rounded-full px-3 py-1 text-xs shadow-sm">
+              <div className="flex items-center gap-2 bg-white border border-teal-600 rounded-full px-3.5 py-1.5 text-xs sm:text-sm shadow-sm">
                 <input
                   type="text"
                   value={tempSeason}
                   onChange={(e) => setTempSeason(e.target.value)}
-                  className="w-32 bg-transparent text-xs text-ink-primary outline-none font-medium"
+                  className="w-32 bg-transparent text-xs sm:text-sm text-ink-primary outline-none font-medium"
                   autoFocus
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') handleSaveSeason();
@@ -114,10 +114,10 @@ export const Header: React.FC<HeaderProps> = ({
                 />
                 <button
                   onClick={handleSaveSeason}
-                  className="text-teal-700 hover:text-teal-800 p-0.5 rounded-full"
+                  className="text-teal-700 hover:text-teal-800 p-0.5 rounded-full cursor-pointer"
                   title="Save season"
                 >
-                  <Check className="w-3.5 h-3.5" />
+                  <Check className="w-4 h-4" />
                 </button>
               </div>
             ) : (
@@ -126,12 +126,12 @@ export const Header: React.FC<HeaderProps> = ({
                   setTempSeason(season);
                   setIsEditingSeason(true);
                 }}
-                className="wispr-pill bg-white hover:bg-stone-hover border-stone-line text-ink-secondary hover:text-ink-primary text-xs cursor-pointer shadow-subtle group"
+                className="wispr-pill bg-white hover:bg-stone-hover border-stone-line text-ink-secondary hover:text-ink-primary text-xs sm:text-sm px-3.5 py-1.5 cursor-pointer shadow-subtle group"
                 title="Click to edit planning season"
               >
-                <Calendar className="w-3 h-3 text-teal-600" />
-                <span className="font-medium text-[11px] sm:text-xs">{season}</span>
-                <Edit2 className="w-2.5 h-2.5 opacity-0 group-hover:opacity-70 transition-opacity ml-0.5" />
+                <Calendar className="w-3.5 h-3.5 text-teal-600" />
+                <span className="font-semibold text-xs sm:text-sm">{season}</span>
+                <Edit2 className="w-3 h-3 opacity-0 group-hover:opacity-70 transition-opacity ml-0.5" />
               </button>
             )}
           </div>
@@ -139,32 +139,32 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Quick Search Shortcut (Pill) */}
           <button
             onClick={onOpenGlobalSearch}
-            className="flex items-center gap-2 px-3.5 py-1.5 text-xs text-ink-secondary bg-white hover:bg-stone-hover border border-stone-line rounded-full shadow-subtle transition-all cursor-pointer"
+            className="flex items-center gap-2.5 px-4 py-2 text-xs sm:text-sm text-ink-secondary bg-white hover:bg-stone-hover border border-stone-line rounded-full shadow-subtle transition-all cursor-pointer font-medium"
             title="Search directory and resources (Cmd + K)"
           >
-            <Search className="w-3.5 h-3.5 text-ink-muted" />
+            <Search className="w-4 h-4 text-ink-muted" />
             <span className="hidden md:inline">Quick Find</span>
-            <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-stone-hover text-ink-muted rounded-full border border-stone-line">
+            <kbd className="hidden lg:inline-block px-2 py-0.5 text-xs font-mono bg-stone-hover text-ink-muted rounded-full border border-stone-line font-semibold">
               ⌘K
             </kbd>
           </button>
 
           {/* Data Backup / Export Menu */}
-          <div className="flex items-center gap-1 bg-white border border-stone-line rounded-full p-0.5 shadow-subtle">
+          <div className="flex items-center gap-1 bg-white border border-stone-line rounded-full p-1 shadow-subtle">
             <button
               onClick={exportBackupJSON}
-              className="p-1.5 text-ink-muted hover:text-ink-primary hover:bg-stone-hover rounded-full transition-colors cursor-pointer"
+              className="p-1.5 sm:p-2 text-ink-muted hover:text-ink-primary hover:bg-stone-hover rounded-full transition-colors cursor-pointer"
               title="Download complete JSON backup of tracker and notes"
               aria-label="Export backup"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-4 h-4" />
             </button>
             <label
-              className="p-1.5 text-ink-muted hover:text-ink-primary hover:bg-stone-hover rounded-full transition-colors cursor-pointer"
+              className="p-1.5 sm:p-2 text-ink-muted hover:text-ink-primary hover:bg-stone-hover rounded-full transition-colors cursor-pointer"
               title="Restore from JSON backup"
               aria-label="Restore backup"
             >
-              <Upload className="w-3.5 h-3.5" />
+              <Upload className="w-4 h-4" />
               <input
                 type="file"
                 accept=".json"

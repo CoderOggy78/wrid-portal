@@ -18,10 +18,10 @@ export const WisprShowcase: React.FC<WisprShowcaseProps> = ({ onLoadTemplateInSt
       <div className="p-4 sm:p-5 border-b border-stone-line bg-canvas-subtle/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <div className="w-2.5 h-2.5 rounded-full bg-teal-600 animate-pulse" />
-          <h3 className="font-serif-title text-base sm:text-lg font-semibold text-ink-primary">
+          <h3 className="font-serif-title text-base sm:text-xl font-semibold text-ink-primary">
             The Outreach Anatomy: What Faculty Actually Read
           </h3>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-teal-800 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
+          <span className="text-xs font-mono uppercase tracking-wider text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded border border-teal-200 font-semibold">
             Interactive Comparison
           </span>
         </div>
@@ -30,24 +30,24 @@ export const WisprShowcase: React.FC<WisprShowcaseProps> = ({ onLoadTemplateInSt
         <div className="inline-flex bg-white rounded-full p-1 border border-stone-line shadow-xs self-start sm:self-auto">
           <button
             onClick={() => setActiveTab('after')}
-            className={`px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'after'
                 ? 'bg-teal-700 text-white shadow-xs font-semibold'
                 : 'text-ink-secondary hover:text-ink-primary'
             }`}
           >
-            <CheckCircle2 className="w-3.5 h-3.5" />
+            <CheckCircle2 className="w-4 h-4" />
             <span>Targeted Pitch (Accepted)</span>
           </button>
           <button
             onClick={() => setActiveTab('before')}
-            className={`px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'before'
                 ? 'bg-amber-600 text-white shadow-xs font-semibold'
                 : 'text-ink-secondary hover:text-ink-primary'
             }`}
           >
-            <AlertTriangle className="w-3.5 h-3.5" />
+            <AlertTriangle className="w-4 h-4" />
             <span>Cliché Cold Email (Deleted)</span>
           </button>
         </div>
@@ -57,21 +57,21 @@ export const WisprShowcase: React.FC<WisprShowcaseProps> = ({ onLoadTemplateInSt
       <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Email Document Area (8 Cols) */}
         <div className="lg:col-span-8 space-y-4">
-          <div className="rounded-xl border border-stone-line bg-[#FDFCFB] p-5 sm:p-7 shadow-xs relative text-xs font-mono leading-relaxed space-y-4">
+          <div className="rounded-2xl border border-stone-line bg-[#FDFCFB] p-6 sm:p-8 shadow-xs relative text-sm sm:text-base leading-relaxed space-y-4">
             {activeTab === 'after' ? (
               /* ACCEPTED TARGETED PITCH */
               <>
-                <div className="pb-3 border-b border-stone-line/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-muted">
+                <div className="pb-3 border-b border-stone-line/70 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-ink-muted">
                   <div>
                     <span className="text-ink-primary font-semibold">Subject:</span>{' '}
                     <span>Winter research inquiry — Graph Representation Learning, Dec 1–Jan 15</span>
                   </div>
-                  <span className="annotation-pill bg-emerald-50 text-emerald-800 border border-emerald-300">
+                  <span className="annotation-pill bg-emerald-50 text-emerald-800 border border-emerald-300 font-semibold">
                     ✓ Clear Subject & Exact Window
                   </span>
                 </div>
 
-                <div className="space-y-3.5 text-ink-primary text-xs">
+                <div className="space-y-4 text-ink-primary text-sm sm:text-base leading-relaxed">
                   <div className="relative group">
                     <p>Dear Professor Chaudhari,</p>
                     <span className="annotation-pill bg-emerald-50 text-emerald-800 border border-emerald-200 mt-1">
@@ -111,7 +111,7 @@ export const WisprShowcase: React.FC<WisprShowcaseProps> = ({ onLoadTemplateInSt
                     <p>
                       Would you be open to discussing whether there is a suitable project in your lab? I have attached my 1-page CV.
                     </p>
-                    <p className="mt-2 text-ink-secondary">
+                    <p className="mt-3 text-ink-secondary">
                       Best,<br />
                       Aarav Sharma<br />
                       github.com/aarav
@@ -122,17 +122,17 @@ export const WisprShowcase: React.FC<WisprShowcaseProps> = ({ onLoadTemplateInSt
             ) : (
               /* REJECTED CLICHÉ COLD EMAIL */
               <>
-                <div className="pb-3 border-b border-stone-line/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-muted">
+                <div className="pb-3 border-b border-stone-line/70 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-ink-muted">
                   <div>
                     <span className="text-ink-primary font-semibold">Subject:</span>{' '}
-                    <span className="text-amber-800">REQUEST FOR WINTER INTERNSHIP OPPORTUNITY 2026</span>
+                    <span className="text-amber-800 font-semibold">REQUEST FOR WINTER INTERNSHIP OPPORTUNITY 2026</span>
                   </div>
-                  <span className="annotation-pill bg-amber-50 text-amber-800 border border-amber-300">
+                  <span className="annotation-pill bg-amber-50 text-amber-800 border border-amber-300 font-semibold">
                     ! Generic all-caps subject
                   </span>
                 </div>
 
-                <div className="space-y-3.5 text-ink-primary text-xs">
+                <div className="space-y-4 text-ink-primary text-sm sm:text-base leading-relaxed">
                   <div>
                     <p className="text-ink-secondary">
                       Respected Sir / Esteemed Director, I hope this email finds you in the best of health and spirits.
@@ -173,7 +173,7 @@ export const WisprShowcase: React.FC<WisprShowcaseProps> = ({ onLoadTemplateInSt
             )}
           </div>
 
-          <div className="flex items-center justify-between text-xs pt-1">
+          <div className="flex items-center justify-between text-xs sm:text-sm pt-1">
             <span className="text-ink-muted">
               {activeTab === 'after'
                 ? 'Length: 138 words (45-sec skim reading time)'
@@ -183,10 +183,10 @@ export const WisprShowcase: React.FC<WisprShowcaseProps> = ({ onLoadTemplateInSt
             {activeTab === 'after' && (
               <button
                 onClick={onLoadTemplateInStudio}
-                className="flex items-center gap-1.5 text-teal-700 hover:text-teal-900 font-medium cursor-pointer"
+                className="flex items-center gap-1.5 text-teal-700 hover:text-teal-900 font-semibold cursor-pointer"
               >
                 <span>Customize this in Email Studio</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </button>
             )}
           </div>
@@ -194,21 +194,21 @@ export const WisprShowcase: React.FC<WisprShowcaseProps> = ({ onLoadTemplateInSt
 
         {/* Diagnosis & Metrics Card (4 Cols) */}
         <div className="lg:col-span-4 space-y-4">
-          <div className={`rounded-xl p-5 border text-xs space-y-3.5 ${
+          <div className={`rounded-2xl p-5 sm:p-6 border text-xs sm:text-sm space-y-4 ${
             activeTab === 'after'
               ? 'bg-teal-50/50 border-teal-200 text-teal-950'
               : 'bg-amber-50/50 border-amber-200 text-amber-950'
           }`}>
-            <div className="flex items-center justify-between pb-2 border-b border-current/20">
-              <span className="font-mono uppercase font-bold text-[11px] tracking-wider">
+            <div className="flex items-center justify-between pb-2.5 border-b border-current/20">
+              <span className="font-mono uppercase font-bold text-xs tracking-wider">
                 {activeTab === 'after' ? 'Faculty Reception: Favorable' : 'Faculty Reception: Ignored'}
               </span>
-              <span className="text-[10px] font-mono">
+              <span className="text-xs font-mono font-semibold">
                 {activeTab === 'after' ? '45s Skim' : '<5s Delete'}
               </span>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-ink-secondary">Signal-to-Noise Ratio:</span>
                 <strong className="font-mono text-ink-primary">
@@ -235,7 +235,7 @@ export const WisprShowcase: React.FC<WisprShowcaseProps> = ({ onLoadTemplateInSt
               </div>
             </div>
 
-            <div className="pt-2 border-t border-current/20 text-[11px] leading-relaxed">
+            <div className="pt-2.5 border-t border-current/20 text-xs sm:text-sm leading-relaxed">
               {activeTab === 'after' ? (
                 <p>
                   <strong>Why it works:</strong> Professors read this email in 45 seconds between classes. The specific citation shows you did your homework; the code link proves you can write scripts; the realistic task suggests you won't be a burden.
@@ -250,10 +250,10 @@ export const WisprShowcase: React.FC<WisprShowcaseProps> = ({ onLoadTemplateInSt
 
           <button
             onClick={onLoadTemplateInStudio}
-            className="w-full py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-medium text-xs shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3 px-5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-subtle hover:shadow-card transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>Open Email Studio with Template A</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </div>

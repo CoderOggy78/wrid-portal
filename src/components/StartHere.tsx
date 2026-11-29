@@ -186,14 +186,14 @@ export const StartHere: React.FC<StartHereProps> = ({
 
         <div className="relative z-10 max-w-3xl space-y-6">
           {/* Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-canvas-subtle text-ink-primary border border-stone-line shadow-xs">
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-canvas-subtle text-ink-primary border border-stone-line shadow-xs">
             <span className="pulse-dot bg-teal-600" />
-            <span className="font-mono text-[11px] font-semibold">WINTER {season}</span>
+            <span className="font-mono text-xs font-bold text-teal-800">WINTER {season}</span>
             <span className="text-ink-muted">•</span>
-            <span>1,600+ Faculty across IITs, IISc, NITs, IIITs & BITS • 50 DRDO Labs</span>
+            <span className="font-medium">1,610+ Faculty across IITs, IISc, NITs, IIITs & BITS • 50 DRDO Labs</span>
           </div>
 
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif-title font-normal text-ink-primary tracking-tight leading-[1.12]">
+          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-serif-title font-normal text-ink-primary tracking-tight leading-[1.08]">
             Your winter research internship starts{' '}
             <span className="font-serif-title font-semibold text-transparent bg-clip-text bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-600">
               before
@@ -201,14 +201,14 @@ export const StartHere: React.FC<StartHereProps> = ({
             the first email.
           </h2>
 
-          <p className="text-base sm:text-lg text-ink-secondary leading-relaxed font-sans max-w-2xl">
+          <p className="text-base sm:text-xl text-ink-secondary leading-relaxed font-sans max-w-2xl">
             Choose a research direction, find relevant labs, write a clear introduction, and keep track of every application.
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-3">
+          <div className="pt-2 flex flex-wrap items-center gap-3.5">
             <button
               onClick={handleOpenPlanBuilder}
-              className="px-5 py-2.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-medium shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+              className="px-6 py-3 rounded-full bg-teal-700 hover:bg-teal-800 text-white text-sm sm:text-base font-semibold shadow-subtle hover:shadow-card transition-all flex items-center gap-2 cursor-pointer"
             >
               <span>Build my plan</span>
               <ArrowRight className="w-4 h-4" />
@@ -216,7 +216,7 @@ export const StartHere: React.FC<StartHereProps> = ({
 
             <button
               onClick={() => onNavigate('faculty')}
-              className="px-5 py-2.5 rounded-full bg-white hover:bg-stone-hover border border-stone-line text-ink-primary text-xs sm:text-sm font-medium shadow-xs transition-all flex items-center gap-2 cursor-pointer"
+              className="px-6 py-3 rounded-full bg-white hover:bg-stone-hover border border-stone-line text-ink-primary text-sm sm:text-base font-medium shadow-xs hover:shadow-subtle transition-all flex items-center gap-2 cursor-pointer"
             >
               <Search className="w-4 h-4 text-ink-muted" />
               <span>Explore faculty & labs</span>
@@ -224,7 +224,7 @@ export const StartHere: React.FC<StartHereProps> = ({
 
             <button
               onClick={() => onNavigate('drdo')}
-              className="px-5 py-2.5 rounded-full bg-canvas-subtle hover:bg-stone-line/70 border border-stone-line text-ink-secondary text-xs sm:text-sm font-medium transition-all flex items-center gap-2 cursor-pointer"
+              className="px-5 py-3 rounded-full bg-canvas-subtle hover:bg-stone-line/70 border border-stone-line text-ink-secondary text-sm font-medium transition-all flex items-center gap-2 cursor-pointer"
             >
               <Building2 className="w-4 h-4 text-teal-700" />
               <span>DRDO (50 Labs)</span>
@@ -232,25 +232,25 @@ export const StartHere: React.FC<StartHereProps> = ({
 
             <button
               onClick={() => onNavigate('trending')}
-              className="px-5 py-2.5 rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs sm:text-sm font-medium shadow-xs transition-all flex items-center gap-2 cursor-pointer"
+              className="px-5 py-3 rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200 text-amber-900 text-sm font-medium shadow-xs transition-all flex items-center gap-2 cursor-pointer"
             >
               <Flame className="w-4 h-4 text-amber-600 fill-amber-500" />
-              <span>Trending Opportunities (IIT, NIT, MIT, Harvard)</span>
+              <span>Trending Fellowships</span>
             </button>
           </div>
         </div>
 
         {/* Personalized Student Profile Snippet */}
-        <div className="mt-10 pt-6 border-t border-stone-line flex flex-wrap items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-teal-100 text-teal-800 flex items-center justify-center font-bold text-xs">
+        <div className="mt-10 pt-6 border-t border-stone-line flex flex-wrap items-center justify-between gap-4 text-sm">
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-full bg-teal-100 text-teal-800 flex items-center justify-center font-bold text-sm">
               {profile.name ? profile.name[0] : 'S'}
             </div>
             <div>
-              <span className="font-semibold text-ink-primary block">
+              <span className="font-semibold text-ink-primary block text-sm sm:text-base">
                 {profile.name || 'Anonymous Student'} ({profile.degree}, {profile.year})
               </span>
-              <span className="text-ink-muted text-[11px]">
+              <span className="text-ink-muted text-xs sm:text-sm">
                 Target: {profile.startDate} to {profile.endDate} • {profile.weeklyHours}h/week prep • {profile.discipline}
               </span>
             </div>
@@ -258,11 +258,11 @@ export const StartHere: React.FC<StartHereProps> = ({
 
           <button
             onClick={() => setIsPlanBuilderOpen(!isPlanBuilderOpen)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stone-line bg-white hover:bg-stone-hover text-xs font-medium text-teal-700 cursor-pointer shadow-xs transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-full border border-stone-line bg-white hover:bg-stone-hover text-xs sm:text-sm font-semibold text-teal-700 cursor-pointer shadow-xs transition-all"
           >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <SlidersHorizontal className="w-4 h-4" />
             <span>{isPlanBuilderOpen ? 'Hide Preferences Form' : 'Customize Profile & Dates'}</span>
-            {isPlanBuilderOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            {isPlanBuilderOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
         </div>
       </div>
@@ -490,30 +490,30 @@ export const StartHere: React.FC<StartHereProps> = ({
       )}
 
       {/* Actual Personal Progress Metrics (Wispr Flow style cards) */}
-      <section className="space-y-3">
+      <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs uppercase font-mono tracking-wider text-ink-muted font-semibold">
+          <h3 className="text-xs sm:text-sm uppercase font-mono tracking-wider text-ink-muted font-bold">
             Your Personal Progress ({season})
           </h3>
-          <span className="text-[11px] text-ink-muted">
+          <span className="text-xs text-ink-muted">
             Stored locally in browser
           </span>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {/* Card 1: Saved Contacts */}
           <div
             onClick={() => onNavigate('faculty')}
-            className="wispr-card p-5 cursor-pointer hover:border-teal-500 group"
+            className="wispr-card p-5 sm:p-6 cursor-pointer hover:border-teal-500 group"
           >
-            <div className="flex items-center justify-between text-ink-muted mb-2">
-              <span className="text-xs font-medium">Saved Contacts</span>
-              <GraduationCap className="w-4 h-4 group-hover:text-teal-600 transition-colors" />
+            <div className="flex items-center justify-between text-ink-muted mb-2.5">
+              <span className="text-sm font-medium text-ink-secondary">Saved Contacts</span>
+              <GraduationCap className="w-4.5 h-4.5 group-hover:text-teal-600 transition-colors" />
             </div>
-            <div className="text-3xl font-serif-title font-semibold text-ink-primary font-mono">
+            <div className="text-3xl sm:text-4xl lg:text-5xl font-serif-title font-bold text-ink-primary font-mono tracking-tight">
               {totalSaved}
             </div>
-            <p className="mt-1 text-[11px] text-ink-muted">
+            <p className="mt-2 text-xs sm:text-sm text-ink-muted">
               {totalSaved === 0 ? 'No contacts saved yet' : `${savedFacultyCount} faculty, ${savedDrdoCount} DRDO labs`}
             </p>
           </div>
@@ -521,16 +521,16 @@ export const StartHere: React.FC<StartHereProps> = ({
           {/* Card 2: Applications Recorded */}
           <div
             onClick={() => onNavigate('tracker')}
-            className="wispr-card p-5 cursor-pointer hover:border-teal-500 group"
+            className="wispr-card p-5 sm:p-6 cursor-pointer hover:border-teal-500 group"
           >
-            <div className="flex items-center justify-between text-ink-muted mb-2">
-              <span className="text-xs font-medium">Applications Recorded</span>
-              <BookOpen className="w-4 h-4 group-hover:text-teal-600 transition-colors" />
+            <div className="flex items-center justify-between text-ink-muted mb-2.5">
+              <span className="text-sm font-medium text-ink-secondary">Applications Recorded</span>
+              <BookOpen className="w-4.5 h-4.5 group-hover:text-teal-600 transition-colors" />
             </div>
-            <div className="text-3xl font-serif-title font-semibold text-ink-primary font-mono">
+            <div className="text-3xl sm:text-4xl lg:text-5xl font-serif-title font-bold text-ink-primary font-mono tracking-tight">
               {applications.length}
             </div>
-            <p className="mt-1 text-[11px] text-ink-muted">
+            <p className="mt-2 text-xs sm:text-sm text-ink-muted">
               {applications.length === 0 ? 'Start shortlisting target labs' : `${applications.filter((a) => a.status === 'Applied').length} active outreach sent`}
             </p>
           </div>
@@ -538,18 +538,18 @@ export const StartHere: React.FC<StartHereProps> = ({
           {/* Card 3: Follow-ups Due */}
           <div
             onClick={() => onNavigate('tracker')}
-            className={`wispr-card p-5 cursor-pointer group ${
-              pendingFollowups > 0 ? 'border-amber-300 bg-amber-50/40' : 'hover:border-teal-500'
+            className={`wispr-card p-5 sm:p-6 cursor-pointer group ${
+              pendingFollowups > 0 ? 'border-amber-300 bg-amber-50/50' : 'hover:border-teal-500'
             }`}
           >
-            <div className="flex items-center justify-between text-ink-muted mb-2">
-              <span className="text-xs font-medium">Follow-ups Due</span>
-              <Clock className={`w-4 h-4 ${pendingFollowups > 0 ? 'text-amber-600' : 'group-hover:text-teal-600'}`} />
+            <div className="flex items-center justify-between text-ink-muted mb-2.5">
+              <span className="text-sm font-medium text-ink-secondary">Follow-ups Due</span>
+              <Clock className={`w-4.5 h-4.5 ${pendingFollowups > 0 ? 'text-amber-600' : 'group-hover:text-teal-600'}`} />
             </div>
-            <div className={`text-3xl font-serif-title font-semibold font-mono ${pendingFollowups > 0 ? 'text-amber-800' : 'text-ink-primary'}`}>
+            <div className={`text-3xl sm:text-4xl lg:text-5xl font-serif-title font-bold font-mono tracking-tight ${pendingFollowups > 0 ? 'text-amber-800' : 'text-ink-primary'}`}>
               {pendingFollowups}
             </div>
-            <p className="mt-1 text-[11px] text-ink-muted">
+            <p className="mt-2 text-xs sm:text-sm text-ink-muted">
               {pendingFollowups === 0 ? 'No reminders pending' : 'Requires follow-up attention'}
             </p>
           </div>
@@ -557,16 +557,16 @@ export const StartHere: React.FC<StartHereProps> = ({
           {/* Card 4: Roadmap Tasks Completed */}
           <div
             onClick={() => onNavigate('roadmap')}
-            className="wispr-card p-5 cursor-pointer hover:border-teal-500 group"
+            className="wispr-card p-5 sm:p-6 cursor-pointer hover:border-teal-500 group"
           >
-            <div className="flex items-center justify-between text-ink-muted mb-2">
-              <span className="text-xs font-medium">Roadmap Progress</span>
-              <CheckCircle2 className="w-4 h-4 group-hover:text-teal-600 transition-colors" />
+            <div className="flex items-center justify-between text-ink-muted mb-2.5">
+              <span className="text-sm font-medium text-ink-secondary">Roadmap Progress</span>
+              <CheckCircle2 className="w-4.5 h-4.5 group-hover:text-teal-600 transition-colors" />
             </div>
-            <div className="text-3xl font-serif-title font-semibold text-ink-primary font-mono">
-              {completedTasksCount} <span className="text-xs text-ink-muted font-normal font-sans">/ 22 tasks</span>
+            <div className="text-3xl sm:text-4xl lg:text-5xl font-serif-title font-bold text-ink-primary font-mono tracking-tight">
+              {completedTasksCount} <span className="text-xs sm:text-sm text-ink-muted font-normal font-sans">/ 22</span>
             </div>
-            <p className="mt-1 text-[11px] text-ink-muted">
+            <p className="mt-2 text-xs sm:text-sm text-ink-muted">
               {completedTasksCount === 0 ? 'Week 1 foundations ready' : `${Math.round((completedTasksCount / 22) * 100)}% completed`}
             </p>
           </div>
@@ -579,7 +579,7 @@ export const StartHere: React.FC<StartHereProps> = ({
           <h3 className="text-xs uppercase font-mono tracking-wider text-ink-muted font-semibold">
             Live Analysis & Annotations
           </h3>
-          <span className="text-[11px] text-teal-800 font-medium">
+          <span className="text-xs text-teal-800 font-semibold font-mono">
             Based on feedback from 30+ faculty reviewers
           </span>
         </div>
@@ -589,39 +589,39 @@ export const StartHere: React.FC<StartHereProps> = ({
       {/* WISPR FLOW BENTO GRID: Directory Discovery & Instant Matcher */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs uppercase font-mono tracking-wider text-ink-muted font-semibold">
+          <h3 className="text-xs sm:text-sm uppercase font-mono tracking-wider text-ink-muted font-bold">
             Directory & Workflow Bento
           </h3>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
           {/* Bento Card 1: Interactive Mini Faculty Matcher (7 Cols) */}
-          <div className="md:col-span-7 wispr-card p-6 sm:p-7 space-y-4 flex flex-col justify-between">
-            <div className="space-y-2">
+          <div className="md:col-span-7 wispr-card p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+            <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="wispr-pill bg-teal-50 text-teal-800 border-teal-200 text-[11px]">
-                  <GraduationCap className="w-3.5 h-3.5" />
+                <span className="wispr-pill bg-teal-50 text-teal-800 border-teal-200 text-xs font-medium px-3.5 py-1.5">
+                  <GraduationCap className="w-4 h-4" />
                   Instant Matcher
                 </span>
-                <span className="text-[11px] font-mono text-ink-muted">1,610 Faculty</span>
+                <span className="text-xs font-mono text-ink-muted font-semibold">1,610+ Faculty</span>
               </div>
-              <h4 className="text-xl font-serif-title font-semibold text-ink-primary">
+              <h4 className="text-2xl font-serif-title font-semibold text-ink-primary">
                 Find Research Groups by Topic Overlap
               </h4>
-              <p className="text-xs text-ink-secondary leading-relaxed">
+              <p className="text-sm text-ink-secondary leading-relaxed">
                 Test matching your project interests against the active database:
               </p>
 
               {/* Mini keyword pills */}
-              <div className="flex flex-wrap gap-1.5 pt-1">
+              <div className="flex flex-wrap gap-2 pt-1">
                 {['Deep Learning', 'Robotics', 'Quantum', 'Catalysis', 'VLSI', 'Fluid Dynamics'].map((k) => (
                   <button
                     key={k}
                     onClick={() => setMiniQuery(k)}
-                    className={`px-2.5 py-0.5 rounded-full text-[11px] transition-all cursor-pointer border ${
+                    className={`px-3 py-1 rounded-full text-xs sm:text-sm transition-all cursor-pointer border ${
                       miniQuery === k
-                        ? 'bg-teal-700 text-white border-teal-700 font-medium'
-                        : 'bg-white hover:bg-stone-hover border-stone-line text-ink-secondary'
+                        ? 'bg-teal-700 text-white border-teal-700 font-semibold shadow-xs'
+                        : 'bg-white hover:bg-stone-hover border-stone-line text-ink-secondary font-medium'
                     }`}
                   >
                     {k}
@@ -631,54 +631,54 @@ export const StartHere: React.FC<StartHereProps> = ({
             </div>
 
             {/* Results Preview */}
-            <div className="space-y-2 pt-2 border-t border-stone-line/70">
+            <div className="space-y-2.5 pt-2 border-t border-stone-line/70">
               {livePreviewFaculty.map((f) => (
                 <div
                   key={f.id}
                   onClick={() => onNavigate('faculty')}
-                  className="p-3 bg-[#FDFCFB] hover:bg-stone-hover/60 rounded-xl border border-stone-line transition-all cursor-pointer flex items-center justify-between text-xs"
+                  className="p-3.5 bg-[#FDFCFB] hover:bg-stone-hover/70 rounded-xl border border-stone-line transition-all cursor-pointer flex items-center justify-between text-sm group"
                 >
                   <div>
-                    <span className="font-semibold text-ink-primary block">{f.name}</span>
-                    <span className="text-ink-muted text-[11px]">
+                    <span className="font-semibold text-ink-primary block group-hover:text-teal-800 transition-colors">{f.name}</span>
+                    <span className="text-ink-muted text-xs sm:text-sm">
                       {f.institution} • {f.department}
                     </span>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-ink-muted" />
+                  <ChevronRight className="w-4 h-4 text-ink-muted group-hover:text-ink-primary group-hover:translate-x-0.5 transition-all" />
                 </div>
               ))}
             </div>
 
             <button
               onClick={() => onNavigate('faculty')}
-              className="text-xs font-semibold text-teal-700 hover:text-teal-900 flex items-center gap-1.5 pt-1"
+              className="text-sm font-semibold text-teal-700 hover:text-teal-900 flex items-center gap-2 pt-1 cursor-pointer"
             >
               <span>Explore all 1,600+ professors in Faculty Directory</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
           {/* Bento Card 2: DRDO 50 Facilities & Route Checklist (5 Cols) */}
-          <div className="md:col-span-5 wispr-card p-6 sm:p-7 space-y-4 flex flex-col justify-between bg-canvas-subtle/30">
-            <div className="space-y-2">
-              <span className="wispr-pill bg-amber-50 text-amber-800 border-amber-200 text-[11px]">
-                <Building2 className="w-3.5 h-3.5" />
+          <div className="md:col-span-5 wispr-card p-6 sm:p-8 space-y-5 flex flex-col justify-between bg-canvas-subtle/30">
+            <div className="space-y-3">
+              <span className="wispr-pill bg-amber-50 text-amber-800 border-amber-200 text-xs font-medium px-3.5 py-1.5">
+                <Building2 className="w-4 h-4" />
                 50 Defence Labs
               </span>
-              <h4 className="text-xl font-serif-title font-semibold text-ink-primary">
+              <h4 className="text-2xl font-serif-title font-semibold text-ink-primary">
                 DRDO Application Route
               </h4>
-              <p className="text-xs text-ink-secondary leading-relaxed">
+              <p className="text-sm text-ink-secondary leading-relaxed">
                 Defence labs operate under formal circulars. Never write cold emails assuming the Director is a student coordinator.
               </p>
             </div>
 
-            <div className="p-3.5 rounded-xl border border-stone-line bg-white space-y-2 text-xs">
-              <span className="font-mono text-[10px] uppercase font-bold text-ink-muted tracking-wider block">
+            <div className="p-4 rounded-xl border border-stone-line bg-white space-y-2.5 text-xs sm:text-sm shadow-xs">
+              <span className="font-mono text-xs uppercase font-bold text-ink-muted tracking-wider block">
                 Standard Protocol
               </span>
-              <div className="space-y-1.5 text-[11px] text-ink-secondary">
-                <p>1. Check official circulars at <code className="font-mono text-teal-800">drdo.gov.in</code></p>
+              <div className="space-y-2 text-xs sm:text-sm text-ink-secondary">
+                <p>1. Check official circulars at <code className="font-mono text-teal-800 font-semibold">drdo.gov.in</code></p>
                 <p>2. Verify college bonafide certificate & NOC requirements</p>
                 <p>3. If unlisted, send procedural inquiry via Template C</p>
               </div>
@@ -686,62 +686,62 @@ export const StartHere: React.FC<StartHereProps> = ({
 
             <button
               onClick={() => onNavigate('drdo')}
-              className="w-full py-2 px-4 rounded-xl border border-stone-line bg-white hover:bg-stone-hover text-ink-primary text-xs font-medium shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 px-5 rounded-xl border border-stone-line bg-white hover:bg-stone-hover text-ink-primary text-sm font-semibold shadow-xs hover:shadow-subtle transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Browse 50 DRDO Labs</span>
-              <ArrowRight className="w-3.5 h-3.5 text-teal-700" />
+              <ArrowRight className="w-4 h-4 text-teal-700" />
             </button>
           </div>
         </div>
       </section>
 
       {/* The 6-Stage Process (Prepare -> Explore -> Read -> Reach out -> Follow up -> Interview) */}
-      <section className="rounded-2xl bg-white border border-stone-line p-6 sm:p-8 shadow-subtle space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-line pb-4">
+      <section className="rounded-3xl bg-white border border-stone-line p-6 sm:p-10 shadow-subtle space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-line pb-4">
           <div>
-            <h3 className="text-xl font-serif-title font-semibold text-ink-primary">
+            <h3 className="text-2xl font-serif-title font-semibold text-ink-primary">
               The 6-Stage Application Process
             </h3>
-            <p className="text-xs text-ink-muted mt-0.5">
+            <p className="text-sm text-ink-muted mt-0.5">
               Prepare → Explore → Read → Reach out → Follow up → Interview
             </p>
           </div>
           <button
             onClick={() => onNavigate('roadmap')}
-            className="text-xs font-medium text-teal-700 hover:text-teal-800 flex items-center gap-1 self-start sm:self-auto cursor-pointer"
+            className="text-sm font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
           >
             <span>View Full 6-Week Roadmap</span>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {workflowSteps.map((step) => (
             <div
               key={step.num}
               onClick={step.action}
-              className="p-4 rounded-xl border border-stone-line hover:border-stone-border bg-[#FDFCFB] hover:bg-stone-hover/50 transition-all cursor-pointer group flex flex-col justify-between"
+              className="p-5 rounded-2xl border border-stone-line hover:border-teal-500/50 bg-[#FDFCFB] hover:bg-stone-hover/50 hover:shadow-subtle transition-all cursor-pointer group flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="w-6 h-6 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-mono font-semibold flex items-center justify-center">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="w-7 h-7 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs sm:text-sm font-mono font-bold flex items-center justify-center">
                     {step.num}
                   </span>
-                  <span className="text-[10px] text-ink-muted uppercase tracking-wider font-mono">
+                  <span className="text-xs text-ink-muted uppercase tracking-wider font-mono font-semibold">
                     Phase {step.num}
                   </span>
                 </div>
-                <h4 className="text-sm font-semibold text-ink-primary group-hover:text-teal-700 transition-colors">
+                <h4 className="text-base sm:text-lg font-semibold text-ink-primary group-hover:text-teal-700 transition-colors">
                   {step.title}
                 </h4>
-                <p className="mt-1 text-xs text-ink-secondary leading-relaxed">
+                <p className="mt-1.5 text-xs sm:text-sm text-ink-secondary leading-relaxed">
                   {step.desc}
                 </p>
               </div>
 
-              <div className="mt-4 pt-2 border-t border-stone-line/60 flex items-center justify-between text-[11px] text-teal-700 font-medium">
+              <div className="mt-5 pt-3 border-t border-stone-line/60 flex items-center justify-between text-xs sm:text-sm text-teal-700 font-semibold">
                 <span>Open module</span>
-                <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
           ))}
@@ -751,15 +751,15 @@ export const StartHere: React.FC<StartHereProps> = ({
       {/* WISPR FLOW STYLE FAQ ACCORDION */}
       <section className="space-y-4">
         <div className="border-b border-stone-line pb-3">
-          <h3 className="text-xl font-serif-title font-semibold text-ink-primary">
+          <h3 className="text-2xl font-serif-title font-semibold text-ink-primary">
             Frequently Asked Questions
           </h3>
-          <p className="text-xs text-ink-muted mt-0.5">
+          <p className="text-sm text-ink-muted mt-0.5">
             Objective guidance on cold emails, eligibility, and academic expectations.
           </p>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           {faqs.map((faq, idx) => {
             const isOpen = activeFaqIndex === idx;
             return (
@@ -772,7 +772,7 @@ export const StartHere: React.FC<StartHereProps> = ({
                   onClick={() => setActiveFaqIndex(isOpen ? null : idx)}
                   className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-canvas-subtle/30"
                 >
-                  <span className="font-semibold text-xs sm:text-sm text-ink-primary font-serif-title">
+                  <span className="font-semibold text-sm sm:text-base text-ink-primary font-serif-title">
                     {faq.q}
                   </span>
                   {isOpen ? (
@@ -782,7 +782,7 @@ export const StartHere: React.FC<StartHereProps> = ({
                   )}
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-0 text-xs text-ink-secondary leading-relaxed border-t border-stone-line/60 mt-1 animate-fade-in">
+                  <div className="px-5 pb-5 pt-0 text-sm sm:text-base text-ink-secondary leading-relaxed border-t border-stone-line/60 mt-1 animate-fade-in">
                     <p className="pt-3">{faq.a}</p>
                   </div>
                 )}

@@ -195,22 +195,22 @@ export const TrendingOpportunities: React.FC<TrendingOpportunitiesProps> = ({
             )}
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 tracking-tight leading-tight">
             Trending Research Opportunities
           </h1>
-          <p className="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-base text-stone-600 leading-relaxed max-w-2xl">
             Verified visiting fellowships and student research internships across premier academia: <strong>IITs, NITs, IIITs, IISc, MIT, Harvard, Stanford, ETH Zurich, and CERN</strong>. Each entry provides verified eligibility, stipend packages, official portal links, and one-click outreach.
           </p>
 
           {/* Quick AI Trigger Button */}
-          <div className="pt-2 flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-1.5">
+          <div className="pt-2 flex flex-wrap items-center gap-3.5">
+            <div className="flex items-center gap-2">
               <button
                 onClick={() => handleFetchAi()}
                 disabled={loadingAi}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl bg-teal-800 hover:bg-teal-900 text-white shadow-md transition-all cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-xl bg-teal-800 hover:bg-teal-900 text-white shadow-subtle hover:shadow-card transition-all cursor-pointer disabled:opacity-50"
               >
-                <Sparkles className={`w-3.5 h-3.5 ${loadingAi ? 'animate-spin' : 'text-amber-300'}`} />
+                <Sparkles className={`w-4 h-4 ${loadingAi ? 'animate-spin' : 'text-amber-300'}`} />
                 <span>{loadingAi ? 'Gemma AI is Discovering Programs...' : 'Fetch Latest Opportunities via Gemma AI'}</span>
               </button>
               <button
@@ -218,14 +218,14 @@ export const TrendingOpportunities: React.FC<TrendingOpportunitiesProps> = ({
                   setApiKeyInput(activeAi?.key || '');
                   setShowKeyModal(true);
                 }}
-                className="p-2 rounded-xl bg-white hover:bg-teal-50 text-teal-800 border border-teal-200/80 shadow-xs transition-colors cursor-pointer"
+                className="p-2.5 rounded-xl bg-white hover:bg-teal-50 text-teal-800 border border-teal-200/80 shadow-xs transition-colors cursor-pointer"
                 title="Configure Gemma API Key"
               >
-                <Key className="w-3.5 h-3.5" />
+                <Key className="w-4 h-4" />
               </button>
             </div>
 
-            <span className="text-[11px] text-stone-500">
+            <span className="text-xs text-stone-500 font-medium">
               {opportunities.length} programs loaded • {opportunities.filter((o) => o.tier === 'global_elite').length} Global Elite • {opportunities.filter((o) => o.tier === 'indian_premier').length} Indian Premier
             </span>
           </div>
@@ -238,7 +238,7 @@ export const TrendingOpportunities: React.FC<TrendingOpportunitiesProps> = ({
 
       {/* Error alert if any */}
       {aiError && (
-        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-center justify-between shadow-xs">
+        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm flex items-center justify-between shadow-xs">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
             <span>{aiError}</span>
@@ -256,7 +256,7 @@ export const TrendingOpportunities: React.FC<TrendingOpportunitiesProps> = ({
       <div className="space-y-4">
         {/* Tier Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-stone-200">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-2">
             {[
               { id: 'all', label: 'All Opportunities', count: opportunities.length },
               { id: 'indian_premier', label: 'IITs, NITs & Indian Premier', count: opportunities.filter((o) => o.tier === 'indian_premier').length },
@@ -270,15 +270,15 @@ export const TrendingOpportunities: React.FC<TrendingOpportunitiesProps> = ({
                   setActiveTier(tab.id);
                   setSelectedTag(null);
                 }}
-                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all cursor-pointer ${
+                className={`flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl transition-all cursor-pointer ${
                   activeTier === tab.id
-                    ? 'bg-teal-900 text-white shadow-xs'
+                    ? 'bg-teal-900 text-white shadow-xs font-semibold'
                     : 'bg-white hover:bg-stone-100 text-stone-700 border border-stone-200'
                 }`}
               >
                 <span>{tab.label}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                  activeTier === tab.id ? 'bg-teal-800 text-teal-100' : 'bg-stone-100 text-stone-600'
+                <span className={`text-xs px-2 py-0.5 rounded-full font-mono ${
+                  activeTier === tab.id ? 'bg-teal-800 text-teal-100 font-bold' : 'bg-stone-100 text-stone-600'
                 }`}>
                   {tab.count}
                 </span>

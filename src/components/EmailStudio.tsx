@@ -359,27 +359,27 @@ export const EmailStudio: React.FC<EmailStudioProps> = ({
   return (
     <div className="space-y-8 max-w-6xl mx-auto">
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-stone-line">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-stone-line">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Mail className="w-6 h-6 text-teal-700 shrink-0" />
-            <h2 className="text-2xl font-serif-title font-semibold text-ink-primary">
+            <h2 className="text-2xl sm:text-3xl font-serif-title font-semibold text-ink-primary">
               Email Studio
             </h2>
-            <span className="wispr-pill bg-teal-50 text-teal-800 border-teal-200 text-[11px] font-mono">
+            <span className="wispr-pill bg-teal-50 text-teal-800 border-teal-200 text-xs sm:text-sm font-mono font-semibold px-3 py-1">
               Working Template Engine
             </span>
           </div>
-          <p className="text-xs text-ink-secondary mt-1 max-w-2xl">
+          <p className="text-sm text-ink-secondary mt-1.5 max-w-2xl leading-relaxed">
             Generates concise, respectful, academic outreach drafts. Zero exaggerated flattery or buzzwords. Verified links and exact availability dates only.
           </p>
         </div>
 
         <button
           onClick={handleReset}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-line bg-white hover:bg-stone-hover text-xs font-medium text-ink-secondary shadow-subtle transition-all cursor-pointer self-start sm:self-auto"
+          className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-stone-line bg-white hover:bg-stone-hover text-xs sm:text-sm font-medium text-ink-secondary shadow-subtle transition-all cursor-pointer self-start sm:self-auto"
         >
-          <RotateCcw className="w-3.5 h-3.5 text-ink-muted" />
+          <RotateCcw className="w-4 h-4 text-ink-muted" />
           <span>Reset Form</span>
         </button>
       </div>
@@ -401,7 +401,7 @@ export const EmailStudio: React.FC<EmailStudioProps> = ({
       />
 
       {/* Template Selector Tabs (Wispr Flow style) */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2.5">
         {[
           { type: 'A', label: 'Template A: Specific Professor Outreach' },
           { type: 'B', label: 'Template B: Limited Research Experience' },
@@ -412,9 +412,9 @@ export const EmailStudio: React.FC<EmailStudioProps> = ({
           <button
             key={t.type}
             onClick={() => handleTemplateChange(t.type as EmailFormData['templateType'])}
-            className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
               formData.templateType === t.type
-                ? 'bg-teal-700 text-white shadow-sm font-semibold'
+                ? 'bg-teal-700 text-white shadow-subtle font-semibold'
                 : 'bg-white hover:bg-stone-hover text-ink-secondary border border-stone-line'
             }`}
           >
@@ -834,15 +834,15 @@ export const EmailStudio: React.FC<EmailStudioProps> = ({
             {/* Email Canvas */}
             <div className="p-6 space-y-4">
               {/* To: and Subject: fields */}
-              <div className="space-y-1.5 pb-3 border-b border-stone-line/70 text-xs font-mono">
+              <div className="space-y-2 pb-3.5 border-b border-stone-line/70 text-xs sm:text-sm font-mono">
                 <div className="flex items-center gap-2">
-                  <span className="text-ink-muted w-14">To:</span>
+                  <span className="text-ink-muted w-16">To:</span>
                   <span className="text-ink-primary font-semibold">
-                    {formData.recipientEmail || <span className="text-amber-700 bg-amber-50 px-1 rounded">[Recipient Email]</span>}
+                    {formData.recipientEmail || <span className="text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">[Recipient Email]</span>}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-ink-muted w-14">Subject:</span>
+                  <span className="text-ink-muted w-16">Subject:</span>
                   <span className="text-ink-primary font-semibold">
                     {rendered.subject}
                   </span>
@@ -855,9 +855,9 @@ export const EmailStudio: React.FC<EmailStudioProps> = ({
                   rows={14}
                   value={rendered.body}
                   onChange={(e) => setCustomBodyOverride(e.target.value)}
-                  className="w-full p-4 rounded-lg bg-[#FAF8F5] border border-stone-line/80 font-mono text-xs text-ink-primary leading-relaxed outline-none focus:bg-white focus:border-teal-600 transition-colors"
+                  className="w-full p-5 rounded-xl bg-[#FAF8F5] border border-stone-line/80 font-mono text-xs sm:text-sm text-ink-primary leading-relaxed outline-none focus:bg-white focus:border-teal-600 transition-colors"
                 />
-                <span className="absolute right-3 bottom-3 text-[10px] text-ink-muted font-sans bg-white/80 px-1.5 py-0.5 rounded border border-stone-line">
+                <span className="absolute right-3.5 bottom-3.5 text-xs text-ink-muted font-sans bg-white/90 px-2 py-0.5 rounded border border-stone-line font-medium">
                   Editable preview
                 </span>
               </div>

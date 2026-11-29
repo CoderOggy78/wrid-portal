@@ -82,43 +82,43 @@ export const ResourcesSection: React.FC = () => {
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-stone-line">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-stone-line">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-2xl font-serif-title font-semibold text-ink-primary">
+          <div className="flex items-center gap-3">
+            <h2 className="text-2xl sm:text-3xl font-serif-title font-semibold text-ink-primary">
               Resources & Decision Tools
             </h2>
-            <span className="wispr-pill bg-teal-50 text-teal-800 border-teal-200 text-[11px] font-mono">
+            <span className="wispr-pill bg-teal-50 text-teal-800 border-teal-200 text-xs sm:text-sm font-mono font-semibold px-3 py-1">
               Academic Best Practices
             </span>
           </div>
-          <p className="text-xs text-ink-secondary mt-1 max-w-2xl">
+          <p className="text-sm text-ink-secondary mt-1.5 max-w-2xl leading-relaxed">
             Practical guides for scientific literature, 1-page CVs, repository standards, and an interactive opportunity board to track official fellowship circulars.
           </p>
         </div>
 
         {/* Tab switchers */}
-        <div className="flex items-center gap-1.5 bg-white border border-stone-line rounded-lg p-1 shadow-subtle self-start sm:self-auto text-xs">
+        <div className="flex items-center gap-1.5 bg-white border border-stone-line rounded-xl p-1 shadow-subtle self-start sm:self-auto text-xs sm:text-sm font-medium">
           <button
             onClick={() => setActiveTab('guides')}
-            className={`px-3 py-1.5 rounded font-medium cursor-pointer transition-all ${
-              activeTab === 'guides' ? 'bg-teal-700 text-white shadow-xs' : 'text-ink-secondary hover:text-ink-primary'
+            className={`px-3.5 py-2 rounded-lg font-medium cursor-pointer transition-all ${
+              activeTab === 'guides' ? 'bg-teal-700 text-white shadow-xs font-semibold' : 'text-ink-secondary hover:text-ink-primary'
             }`}
           >
             Practical Guides
           </button>
           <button
             onClick={() => setActiveTab('checklist')}
-            className={`px-3 py-1.5 rounded font-medium cursor-pointer transition-all ${
-              activeTab === 'checklist' ? 'bg-teal-700 text-white shadow-xs' : 'text-ink-secondary hover:text-ink-primary'
+            className={`px-3.5 py-2 rounded-lg font-medium cursor-pointer transition-all ${
+              activeTab === 'checklist' ? 'bg-teal-700 text-white shadow-xs font-semibold' : 'text-ink-secondary hover:text-ink-primary'
             }`}
           >
             Before You Accept Checklist
           </button>
           <button
             onClick={() => setActiveTab('board')}
-            className={`px-3 py-1.5 rounded font-medium cursor-pointer transition-all ${
-              activeTab === 'board' ? 'bg-teal-700 text-white shadow-xs' : 'text-ink-secondary hover:text-ink-primary'
+            className={`px-3.5 py-2 rounded-lg font-medium cursor-pointer transition-all ${
+              activeTab === 'board' ? 'bg-teal-700 text-white shadow-xs font-semibold' : 'text-ink-secondary hover:text-ink-primary'
             }`}
           >
             Opportunity Board ({opportunities.length})

@@ -178,20 +178,20 @@ export const ResumeAutopilot: React.FC<ResumeAutopilotProps> = ({
     <div className="rounded-2xl border border-teal-200/80 bg-gradient-to-b from-teal-50/40 via-white to-white shadow-subtle overflow-hidden transition-all">
       {/* Top Header Bar */}
       <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-line/80 bg-white/70 backdrop-blur-xs">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-xs shrink-0">
-            <Sparkles className="w-4 h-4 text-amber-300" />
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-xs shrink-0">
+            <Sparkles className="w-5 h-5 text-amber-300" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h3 className="text-base font-serif-title font-semibold text-ink-primary">
+            <div className="flex items-center gap-2.5">
+              <h3 className="text-base sm:text-lg font-serif-title font-semibold text-ink-primary">
                 Smart Resume Autopilot & Opportunity Matcher
               </h3>
-              <span className="wispr-pill bg-teal-100/70 text-teal-900 border-teal-300 text-[10px] font-mono font-medium">
+              <span className="wispr-pill bg-teal-100/70 text-teal-900 border-teal-300 text-xs font-mono font-semibold">
                 1,610 Directory & Fellowships
               </span>
             </div>
-            <p className="text-xs text-ink-secondary mt-0.5">
+            <p className="text-xs sm:text-sm text-ink-secondary mt-0.5">
               Submit your resume to auto-fill outreach parameters, match top-tier faculty, and discover tailored global & Indian research internships.
             </p>
           </div>
@@ -199,15 +199,15 @@ export const ResumeAutopilot: React.FC<ResumeAutopilotProps> = ({
 
         <div className="flex items-center gap-2 self-end sm:self-auto">
           {parsedResume && (
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-medium">
-              <CheckCircle2 className="w-3.5 h-3.5 text-teal-600" />
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold">
+              <CheckCircle2 className="w-4 h-4 text-teal-600" />
               <span>Resume Active: {parsedResume.name.split(' ')[0]}</span>
             </div>
           )}
 
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="p-1.5 rounded-lg border border-stone-line hover:bg-stone-hover text-ink-secondary transition-colors cursor-pointer"
+            className="p-2 rounded-xl border border-stone-line hover:bg-stone-hover text-ink-secondary transition-colors cursor-pointer"
             title={isExpanded ? 'Collapse Autopilot' : 'Expand Autopilot'}
           >
             {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -216,9 +216,9 @@ export const ResumeAutopilot: React.FC<ResumeAutopilotProps> = ({
       </div>
 
       {notification && (
-        <div className="text-xs py-2 px-4 bg-teal-600 text-white flex items-center justify-between font-medium animate-fade-in shadow-xs">
+        <div className="text-xs sm:text-sm py-2.5 px-4 bg-teal-600 text-white flex items-center justify-between font-semibold animate-fade-in shadow-xs">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+            <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
             <span>{notification}</span>
           </div>
           <button onClick={() => setNotification(null)} className="text-white hover:text-amber-200 font-bold ml-2">
@@ -228,35 +228,35 @@ export const ResumeAutopilot: React.FC<ResumeAutopilotProps> = ({
       )}
 
       {isExpanded && (
-        <div className="p-4 sm:p-5 space-y-4">
+        <div className="p-4 sm:p-6 space-y-5">
           {/* Quick Preset Sample Resume Pills */}
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-ink-muted uppercase tracking-wider font-mono">
+              <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider font-mono">
                 1-Click Instant Demo Profiles
               </span>
-              <span className="text-[10px] text-teal-700 font-medium">
+              <span className="text-xs text-teal-700 font-medium">
                 Click any profile to test faculty & internship matching
               </span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
               {SAMPLE_RESUMES.map((sample) => (
                 <button
                   key={sample.id}
                   onClick={() => handleSelectSample(sample)}
-                  className={`text-left p-2.5 rounded-xl border text-xs transition-all cursor-pointer flex flex-col justify-between ${
+                  className={`text-left p-3 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer flex flex-col justify-between ${
                     selectedSampleId === sample.id
-                      ? 'bg-teal-50/80 border-teal-500 text-teal-900 shadow-xs'
+                      ? 'bg-teal-50/90 border-teal-500 text-teal-900 shadow-xs font-medium ring-1 ring-teal-500/30'
                       : 'bg-white hover:bg-stone-hover/80 border-stone-line text-ink-primary'
                   }`}
                 >
-                  <div className="font-semibold text-[11px] flex items-center justify-between">
+                  <div className="font-semibold text-xs sm:text-sm flex items-center justify-between">
                     <span>{sample.label}</span>
                     {selectedSampleId === sample.id && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-teal-600" />
+                      <span className="w-2 h-2 rounded-full bg-teal-600" />
                     )}
                   </div>
-                  <span className="text-[10px] text-ink-muted mt-1 block truncate">
+                  <span className="text-xs text-ink-muted mt-1 block truncate">
                     {sample.domain}
                   </span>
                 </button>

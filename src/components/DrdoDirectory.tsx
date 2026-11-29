@@ -178,13 +178,13 @@ export const DrdoDirectory: React.FC<DrdoDirectoryProps> = ({
         </div>
 
         {/* Mandatory Verification Notice Required by Guidelines */}
-        <div className="rounded-xl border border-amber-300 bg-amber-50/80 p-4 shadow-subtle flex items-start gap-3 text-xs text-amber-950">
+        <div className="rounded-2xl border border-amber-300 bg-amber-50/80 p-4 sm:p-5 shadow-subtle flex items-start gap-3.5 text-xs sm:text-sm text-amber-950">
           <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <h4 className="font-semibold text-amber-900">
+            <h4 className="font-semibold text-amber-900 text-sm">
               Mandatory Source & Application Guidance
             </h4>
-            <p className="leading-relaxed text-amber-900/90">
+            <p className="leading-relaxed text-amber-900/90 text-xs sm:text-sm">
               <strong>These contacts come from a supplied resource. Check the organisation’s official website for current contacts, eligibility, and application instructions before applying.</strong> Most DRDO laboratories require formal project-training applications backed by a college sponsorship letter / NOC. Never send unsolicited mass emails.
             </p>
           </div>
@@ -192,28 +192,28 @@ export const DrdoDirectory: React.FC<DrdoDirectoryProps> = ({
       </div>
 
       {notification && (
-        <div className="text-xs py-2 px-3.5 bg-teal-50 border border-teal-200 text-teal-900 rounded-lg flex items-center justify-between shadow-subtle animate-fade-in">
+        <div className="text-sm py-2.5 px-4 bg-teal-50 border border-teal-200 text-teal-900 rounded-xl flex items-center justify-between shadow-subtle animate-fade-in font-medium">
           <span>{notification}</span>
           <button onClick={() => setNotification(null)} className="font-bold text-teal-700 ml-2">×</button>
         </div>
       )}
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-xl border border-stone-line p-4 shadow-subtle space-y-3">
+      <div className="bg-white rounded-2xl border border-stone-line p-5 shadow-subtle space-y-4">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-ink-muted absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-ink-muted absolute left-3.5 top-3" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by lab name, acronym (e.g. 'CAIR', 'RCI'), research area, or city..."
-              className="w-full pl-9 pr-4 py-2 rounded-lg border border-stone-line bg-[#FAF8F5] focus:bg-white focus:border-teal-600 outline-none text-xs text-ink-primary"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-line bg-[#FAF8F5] focus:bg-white focus:border-teal-600 outline-none text-sm text-ink-primary"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-2.5 text-ink-muted hover:text-ink-primary text-xs"
+                className="absolute right-3.5 top-3 text-ink-muted hover:text-ink-primary text-xs font-semibold"
               >
                 Clear
               </button>
@@ -222,27 +222,27 @@ export const DrdoDirectory: React.FC<DrdoDirectoryProps> = ({
 
           <button
             onClick={() => setOnlySaved(!onlySaved)}
-            className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer ${
               onlySaved
-                ? 'bg-amber-50 border-amber-300 text-amber-900'
+                ? 'bg-amber-50 border-amber-300 text-amber-900 font-semibold'
                 : 'bg-[#FAF8F5] border-stone-line text-ink-secondary hover:bg-stone-hover'
             }`}
           >
-            {onlySaved ? <BookmarkCheck className="w-3.5 h-3.5 text-amber-600" /> : <Bookmark className="w-3.5 h-3.5 text-ink-muted" />}
+            {onlySaved ? <BookmarkCheck className="w-4 h-4 text-amber-600" /> : <Bookmark className="w-4 h-4 text-ink-muted" />}
             <span>Saved Labs ({savedIds.length})</span>
           </button>
         </div>
 
         {/* Dropdown Filters */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-stone-line/60 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2 border-t border-stone-line/60 text-xs sm:text-sm">
           <div>
-            <label className="block text-[11px] font-semibold text-ink-muted mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               State / Location
             </label>
             <select
               value={selectedState}
               onChange={(e) => setSelectedState(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-stone-line bg-[#FAF8F5] focus:bg-white text-xs text-ink-primary outline-none"
+              className="w-full px-3 py-2 rounded-xl border border-stone-line bg-[#FAF8F5] focus:bg-white text-xs sm:text-sm text-ink-primary outline-none font-medium"
             >
               <option value="all">All States ({drdoLabs.length} labs)</option>
               {states.map((st) => (
@@ -254,13 +254,13 @@ export const DrdoDirectory: React.FC<DrdoDirectoryProps> = ({
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-ink-muted mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Research Domain
             </label>
             <select
               value={selectedDomain}
               onChange={(e) => setSelectedDomain(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-stone-line bg-[#FAF8F5] focus:bg-white text-xs text-ink-primary outline-none"
+              className="w-full px-3 py-2 rounded-xl border border-stone-line bg-[#FAF8F5] focus:bg-white text-xs sm:text-sm text-ink-primary outline-none font-medium"
             >
               <option value="all">All Domains</option>
               {domains.map((dom) => (
@@ -272,13 +272,13 @@ export const DrdoDirectory: React.FC<DrdoDirectoryProps> = ({
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-ink-muted mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Contact Channel
             </label>
             <select
               value={selectedContactType}
               onChange={(e) => setSelectedContactType(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-stone-line bg-[#FAF8F5] focus:bg-white text-xs text-ink-primary outline-none"
+              className="w-full px-3 py-2 rounded-xl border border-stone-line bg-[#FAF8F5] focus:bg-white text-xs sm:text-sm text-ink-primary outline-none font-medium"
             >
               <option value="all">All Contact Types</option>
               <option value="director_office">Director's Office</option>
@@ -293,15 +293,15 @@ export const DrdoDirectory: React.FC<DrdoDirectoryProps> = ({
       {viewMode === 'table' ? (
         <div className="bg-white rounded-xl border border-stone-line overflow-hidden shadow-subtle">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[#FAF8F5] border-b border-stone-line text-ink-secondary font-mono text-[11px]">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-[#FAF8F5] border-b border-stone-line text-ink-secondary font-mono text-xs uppercase tracking-wider font-semibold">
                 <tr>
-                  <th className="py-3 px-4 w-12 text-center">S.No</th>
-                  <th className="py-3 px-4">Laboratory & Org Type</th>
-                  <th className="py-3 px-4">Location</th>
-                  <th className="py-3 px-4">Contact Type & Email</th>
-                  <th className="py-3 px-4">Research Domains</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+                  <th className="py-3.5 px-4 w-14 text-center">S.No</th>
+                  <th className="py-3.5 px-4">Laboratory & Org Type</th>
+                  <th className="py-3.5 px-4">Location</th>
+                  <th className="py-3.5 px-4">Contact Type & Email</th>
+                  <th className="py-3.5 px-4">Research Domains</th>
+                  <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-line/70">
@@ -313,59 +313,59 @@ export const DrdoDirectory: React.FC<DrdoDirectoryProps> = ({
                       onClick={() => handleOpenDrawer(lab)}
                       className="hover:bg-stone-hover/50 transition-colors cursor-pointer group"
                     >
-                      <td className="py-3 px-4 text-center font-mono text-ink-muted">
+                      <td className="py-3.5 px-4 text-center font-mono text-ink-muted text-xs">
                         {lab.sNo}
                       </td>
-                      <td className="py-3 px-4">
+                      <td className="py-3.5 px-4">
                         <div className="flex items-center gap-2">
-                          <span className="font-semibold text-ink-primary group-hover:text-teal-800 transition-colors">
+                          <span className="font-semibold text-ink-primary text-sm sm:text-base group-hover:text-teal-800 transition-colors">
                             {lab.labName}
                           </span>
                         </div>
-                        <span className="text-[10px] text-ink-muted font-mono block mt-0.5">
+                        <span className="text-xs text-ink-muted font-mono block mt-0.5">
                           {lab.orgType} • Acronym: {lab.acronym}
                         </span>
                       </td>
-                      <td className="py-3 px-4 whitespace-nowrap">
-                        <div className="flex items-center gap-1 text-ink-secondary">
-                          <MapPin className="w-3 h-3 text-ink-muted" />
+                      <td className="py-3.5 px-4 whitespace-nowrap">
+                        <div className="flex items-center gap-1.5 text-ink-secondary text-xs sm:text-sm">
+                          <MapPin className="w-3.5 h-3.5 text-ink-muted" />
                           <span>{lab.location}</span>
                         </div>
                       </td>
-                      <td className="py-3 px-4 whitespace-nowrap">
+                      <td className="py-3.5 px-4 whitespace-nowrap">
                         <div className="space-y-1">
-                          <span className="inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-stone-hover text-ink-secondary border border-stone-line">
+                          <span className="inline-block text-xs font-mono px-2 py-0.5 rounded-md bg-stone-hover text-ink-secondary border border-stone-line font-medium">
                             {lab.contactTypeLabel}
                           </span>
-                          <div className="flex items-center gap-1.5 font-mono text-[11px] text-ink-muted">
+                          <div className="flex items-center gap-2 font-mono text-xs text-ink-muted">
                             <span>{lab.email}</span>
                             <button
                               onClick={(e) => handleCopyEmail(lab.email, lab.id, e)}
-                              className="text-ink-muted hover:text-ink-primary p-0.5 rounded"
+                              className="text-ink-muted hover:text-ink-primary p-0.5 rounded cursor-pointer"
                               title="Copy email"
                             >
                               {copiedId === lab.id ? (
-                                <Check className="w-3 h-3 text-teal-600" />
+                                <Check className="w-3.5 h-3.5 text-teal-600" />
                               ) : (
-                                <Copy className="w-3 h-3" />
+                                <Copy className="w-3.5 h-3.5" />
                               )}
                             </button>
                           </div>
                         </div>
                       </td>
-                      <td className="py-3 px-4">
-                        <div className="flex flex-wrap gap-1 max-w-xs">
+                      <td className="py-3.5 px-4">
+                        <div className="flex flex-wrap gap-1.5 max-w-xs">
                           {lab.researchAreas.map((area) => (
                             <span
                               key={area}
-                              className="text-[10px] bg-[#FAF8F5] text-ink-secondary border border-stone-line px-1.5 py-0.5 rounded"
+                              className="text-xs bg-[#FAF8F5] text-ink-secondary border border-stone-line px-2 py-0.5 rounded font-medium"
                             >
                               {area}
                             </span>
                           ))}
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-right whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-right whitespace-nowrap">
                         <div className="flex items-center justify-end gap-1.5" onClick={(e) => e.stopPropagation()}>
                           <button
                             onClick={() => handleToggleSave(lab.id)}

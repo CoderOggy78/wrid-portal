@@ -138,21 +138,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Main Sidebar */}
       <aside
-        className={`fixed md:sticky top-0 left-0 h-screen w-64 bg-canvas-sidebar border-r border-stone-line flex flex-col z-50 transition-transform duration-200 ease-in-out md:translate-x-0 ${
+        className={`fixed md:sticky top-0 left-0 h-screen w-72 bg-canvas-sidebar border-r border-stone-line flex flex-col z-50 transition-transform duration-200 ease-in-out md:translate-x-0 ${
           mobileOpen ? 'translate-x-0 shadow-float' : '-translate-x-full'
         }`}
       >
         {/* App Logo & Header */}
-        <div className="p-4 sm:p-5 border-b border-stone-line flex items-center justify-between bg-white/50 backdrop-blur-xs">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-teal-700 text-white flex items-center justify-center font-serif text-lg font-bold shadow-subtle">
+        <div className="p-4 sm:p-5 border-b border-stone-line flex items-center justify-between bg-white/70 backdrop-blur-md">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center font-serif text-xl font-bold shadow-subtle shrink-0">
               W
             </div>
             <div>
-              <span className="font-serif-title text-base font-semibold text-ink-primary tracking-tight leading-none block">
+              <span className="font-serif-title text-base sm:text-lg font-bold text-ink-primary tracking-tight leading-tight block">
                 Winter Research Desk
               </span>
-              <span className="text-[10px] text-teal-800 tracking-wide uppercase font-semibold font-mono">
+              <span className="text-xs text-teal-800 tracking-wider uppercase font-semibold font-mono">
                 WRID Portal • 2026
               </span>
             </div>
@@ -160,7 +160,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           <button
             onClick={onCloseMobile}
-            className="md:hidden p-1.5 text-ink-muted hover:text-ink-primary rounded-md"
+            className="md:hidden p-1.5 text-ink-muted hover:text-ink-primary rounded-lg"
             aria-label="Close navigation"
           >
             <X className="w-5 h-5" />
@@ -168,13 +168,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Navigation List by Sections */}
-        <nav className="flex-1 px-3 py-3 space-y-4 overflow-y-auto">
+        <nav className="flex-1 px-3 py-4 space-y-5 overflow-y-auto">
           {sections.map((sec, secIdx) => (
-            <div key={secIdx} className="space-y-1">
-              <div className="px-3 pt-1 pb-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-ink-muted/80">
+            <div key={secIdx} className="space-y-1.5">
+              <div className="px-3 pt-1 pb-1 text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted/90">
                 {sec.heading}
               </div>
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 {sec.items.map((item) => {
                   const Icon = item.icon;
                   const isActive = currentTab === item.id;
@@ -182,15 +182,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     <button
                       key={item.id}
                       onClick={() => handleNavClick(item.id)}
-                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all group cursor-pointer ${
+                      className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all group cursor-pointer ${
                         isActive
-                          ? 'bg-white text-ink-primary shadow-subtle border border-stone-line font-semibold'
+                          ? 'bg-white text-ink-primary shadow-subtle border border-stone-line font-semibold ring-1 ring-teal-700/10'
                           : 'text-ink-secondary hover:text-ink-primary hover:bg-stone-hover'
                       }`}
                     >
-                      <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="flex items-center gap-3 min-w-0">
                         <Icon
-                          className={`w-4 h-4 shrink-0 transition-colors ${
+                          className={`w-4.5 h-4.5 shrink-0 transition-colors ${
                             isActive ? 'text-teal-700' : 'text-ink-muted group-hover:text-ink-primary'
                           }`}
                         />
@@ -199,18 +199,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
                       <div className="flex items-center gap-1.5 shrink-0">
                         {item.alert && (
-                          <span className="flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800 border border-amber-300">
-                            <ShieldAlert className="w-3 h-3 text-amber-600" />
+                          <span className="flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                            <ShieldAlert className="w-3.5 h-3.5 text-amber-600" />
                             {item.alert} due
                           </span>
                         )}
                         {item.badge !== undefined && item.badge !== null && !item.alert && (
-                          <span className="px-1.5 py-0.2 text-[10px] font-mono rounded bg-stone-hover text-ink-secondary border border-stone-line">
+                          <span className="px-2 py-0.5 text-xs font-mono font-semibold rounded bg-stone-hover text-ink-secondary border border-stone-line">
                             {item.badge}
                           </span>
                         )}
                         {item.tag && (
-                          <span className="text-[10px] text-ink-muted font-mono">
+                          <span className="text-xs text-ink-muted font-mono font-medium">
                             {item.tag}
                           </span>
                         )}
@@ -224,30 +224,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </nav>
 
         {/* Bottom Workspace Status Box */}
-        <div className="p-3.5 border-t border-stone-line bg-stone-hover/30">
-          <div className="rounded-xl bg-white border border-stone-line p-3 shadow-subtle">
-            <div className="flex items-center justify-between text-xs mb-2">
-              <span className="text-ink-muted flex items-center gap-1 text-[11px] font-medium">
-                <Sparkles className="w-3 h-3 text-teal-600" />
+        <div className="p-3.5 border-t border-stone-line bg-stone-hover/40">
+          <div className="rounded-xl bg-white border border-stone-line p-3.5 shadow-subtle">
+            <div className="flex items-center justify-between text-xs mb-2.5">
+              <span className="text-ink-muted flex items-center gap-1.5 text-xs font-medium">
+                <Sparkles className="w-3.5 h-3.5 text-teal-600" />
                 Local Workspace
               </span>
-              <span className="text-[10px] font-mono text-teal-800 bg-teal-50 px-1.5 py-0.5 rounded-full border border-teal-200 font-semibold">
+              <span className="text-xs font-mono text-teal-800 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200 font-semibold">
                 Saved Offline
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-2 text-center text-xs">
-              <div className="p-1.5 bg-stone-hover/40 rounded-lg border border-stone-line/60">
-                <span className="block text-[10px] text-ink-muted">Applications</span>
-                <span className="font-semibold text-ink-primary font-mono">{applications.length}</span>
+              <div className="p-2 bg-stone-hover/40 rounded-lg border border-stone-line/60">
+                <span className="block text-xs text-ink-muted">Applications</span>
+                <span className="text-sm font-bold text-ink-primary font-mono">{applications.length}</span>
               </div>
-              <div className="p-1.5 bg-stone-hover/40 rounded-lg border border-stone-line/60">
-                <span className="block text-[10px] text-ink-muted">Saved Contacts</span>
-                <span className="font-semibold text-ink-primary font-mono">{savedCount}</span>
+              <div className="p-2 bg-stone-hover/40 rounded-lg border border-stone-line/60">
+                <span className="block text-xs text-ink-muted">Saved Contacts</span>
+                <span className="text-sm font-bold text-ink-primary font-mono">{savedCount}</span>
               </div>
             </div>
 
-            <p className="mt-2 text-[10px] text-ink-muted leading-tight text-center">
+            <p className="mt-2.5 text-xs text-ink-muted leading-tight text-center">
               100% Client-Side. No servers or accounts needed.
             </p>
           </div>

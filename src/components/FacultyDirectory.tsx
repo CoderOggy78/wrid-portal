@@ -207,17 +207,17 @@ export const FacultyDirectory: React.FC<FacultyDirectoryProps> = ({
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Top Banner & Title */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-stone-line">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-stone-line">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-2xl font-serif-title font-semibold text-ink-primary">
+          <div className="flex items-center gap-3">
+            <h2 className="text-2xl sm:text-3xl font-serif-title font-semibold text-ink-primary">
               Premier Faculty Directory
             </h2>
-            <span className="wispr-pill bg-teal-50 text-teal-800 border-teal-200 text-[11px] font-mono">
+            <span className="wispr-pill bg-teal-50 text-teal-800 border-teal-200 text-xs sm:text-sm font-mono font-semibold px-3 py-1">
               {facultyList.length.toLocaleString()} Indexed
             </span>
           </div>
-          <p className="text-xs text-ink-secondary mt-1 max-w-2xl">
+          <p className="text-sm text-ink-secondary mt-1.5 max-w-2xl leading-relaxed">
             Verified researchers across <strong>IITs, IISc, NITs, IIITs, and BITS</strong>. Direct official emails, active research interests, and Google Scholar profile verification for credible cold outreach.
           </p>
         </div>
@@ -225,27 +225,27 @@ export const FacultyDirectory: React.FC<FacultyDirectoryProps> = ({
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => setShowImportModal(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-line bg-white hover:bg-stone-hover text-xs font-medium text-ink-secondary shadow-subtle cursor-pointer transition-all"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-stone-line bg-white hover:bg-stone-hover text-xs sm:text-sm font-medium text-ink-secondary shadow-subtle cursor-pointer transition-all"
           >
-            <Upload className="w-3.5 h-3.5 text-ink-muted" />
+            <Upload className="w-4 h-4 text-ink-muted" />
             <span>Import CSV / JSON</span>
           </button>
         </div>
       </div>
 
       {notification && (
-        <div className="text-xs py-2 px-3.5 bg-teal-50 border border-teal-200 text-teal-900 rounded-lg flex items-center justify-between shadow-subtle animate-fade-in">
+        <div className="text-sm py-2.5 px-4 bg-teal-50 border border-teal-200 text-teal-900 rounded-xl flex items-center justify-between shadow-subtle animate-fade-in font-medium">
           <span>{notification}</span>
           <button onClick={() => setNotification(null)} className="font-bold text-teal-700 ml-2">×</button>
         </div>
       )}
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-xl border border-stone-line p-4 shadow-subtle space-y-3.5">
+      <div className="bg-white rounded-2xl border border-stone-line p-5 shadow-subtle space-y-4">
         <div className="flex flex-col sm:flex-row gap-3">
           {/* Search Input */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-ink-muted absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-ink-muted absolute left-3.5 top-3" />
             <input
               type="text"
               value={searchQuery}
@@ -254,12 +254,12 @@ export const FacultyDirectory: React.FC<FacultyDirectoryProps> = ({
                 setCurrentPage(1);
               }}
               placeholder="Search by professor name, research keyword (e.g. 'Robotics', 'Quantum', 'Catalysis'), or location..."
-              className="w-full pl-9 pr-4 py-2 rounded-lg border border-stone-line bg-[#FAF8F5] focus:bg-white focus:border-teal-600 outline-none text-xs text-ink-primary transition-all"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-line bg-[#FAF8F5] focus:bg-white focus:border-teal-600 outline-none text-sm text-ink-primary transition-all"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-2.5 text-ink-muted hover:text-ink-primary text-xs"
+                className="absolute right-3.5 top-2.5 text-ink-muted hover:text-ink-primary text-xs font-semibold"
               >
                 Clear
               </button>
@@ -272,13 +272,13 @@ export const FacultyDirectory: React.FC<FacultyDirectoryProps> = ({
               setOnlySaved(!onlySaved);
               setCurrentPage(1);
             }}
-            className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer ${
               onlySaved
-                ? 'bg-amber-50 border-amber-300 text-amber-900'
+                ? 'bg-amber-50 border-amber-300 text-amber-900 font-semibold'
                 : 'bg-[#FAF8F5] border-stone-line text-ink-secondary hover:bg-stone-hover'
             }`}
           >
-            {onlySaved ? <BookmarkCheck className="w-3.5 h-3.5 text-amber-600" /> : <Bookmark className="w-3.5 h-3.5 text-ink-muted" />}
+            {onlySaved ? <BookmarkCheck className="w-4 h-4 text-amber-600" /> : <Bookmark className="w-4 h-4 text-ink-muted" />}
             <span>Saved Only ({savedIds.length})</span>
           </button>
         </div>
@@ -387,7 +387,7 @@ export const FacultyDirectory: React.FC<FacultyDirectoryProps> = ({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {paginatedList.map((faculty) => {
             const isSaved = savedIds.includes(faculty.id);
             const matchReasons = searchQuery ? explainFacultyMatch(faculty, searchQuery) : [];
@@ -397,53 +397,53 @@ export const FacultyDirectory: React.FC<FacultyDirectoryProps> = ({
               <div
                 key={faculty.id}
                 onClick={() => handleOpenDrawer(faculty)}
-                className="wispr-card p-5 flex flex-col justify-between cursor-pointer hover:border-stone-border group relative"
+                className="wispr-card p-6 flex flex-col justify-between cursor-pointer hover:border-teal-600/50 group relative"
               >
                 <div>
                   {/* Top Bar with Institution & Save Button */}
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-semibold text-teal-800 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
+                  <div className="flex items-start justify-between gap-2 mb-2.5">
+                    <span className="text-xs font-semibold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-md border border-teal-200">
                       {faculty.institution}
                     </span>
                     <button
                       onClick={(e) => handleToggleSave(faculty.id, e)}
-                      className="p-1 text-ink-muted hover:text-amber-600 transition-colors"
+                      className="p-1.5 text-ink-muted hover:text-amber-600 transition-colors cursor-pointer"
                       title={isSaved ? 'Remove from saved' : 'Save contact'}
                     >
                       {isSaved ? (
-                        <BookmarkCheck className="w-4 h-4 text-amber-600 fill-amber-100" />
+                        <BookmarkCheck className="w-5 h-5 text-amber-600 fill-amber-100" />
                       ) : (
-                        <Bookmark className="w-4 h-4" />
+                        <Bookmark className="w-5 h-5" />
                       )}
                     </button>
                   </div>
 
                   {/* Name and Department */}
-                  <h3 className="text-sm font-semibold text-ink-primary font-serif-title group-hover:text-teal-800 transition-colors leading-snug">
+                  <h3 className="text-base sm:text-lg font-semibold text-ink-primary font-serif-title group-hover:text-teal-800 transition-colors leading-snug">
                     {faculty.name}
                   </h3>
-                  <p className="text-[11px] text-ink-secondary mt-0.5">
+                  <p className="text-xs sm:text-sm text-ink-secondary mt-1">
                     {faculty.department}
                   </p>
-                  <p className="text-[10px] text-ink-muted flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3 h-3 text-ink-faint" />
+                  <p className="text-xs text-ink-muted flex items-center gap-1.5 mt-1">
+                    <MapPin className="w-3.5 h-3.5 text-ink-faint" />
                     {faculty.location}
                   </p>
 
                   {/* Research Area Snippet */}
-                  <div className="mt-3 bg-[#FAF8F5] p-2.5 rounded-lg border border-stone-line/70">
-                    <span className="block text-[10px] uppercase font-mono tracking-wider text-ink-muted font-semibold mb-1">
+                  <div className="mt-3.5 bg-[#FAF8F5] p-3 rounded-xl border border-stone-line/70">
+                    <span className="block text-xs uppercase font-mono tracking-wider text-ink-muted font-bold mb-1">
                       Research Interests
                     </span>
-                    <p className="text-xs text-ink-secondary line-clamp-3 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-ink-secondary line-clamp-3 leading-relaxed">
                       {faculty.researchInterests || 'Domain not specified in original compilation.'}
                     </p>
                   </div>
 
                   {/* Transparent Relevance Explanation */}
                   {matchReasons.length > 0 && (
-                    <div className="mt-2 text-[10px] text-teal-800 bg-teal-50/70 p-1.5 rounded border border-teal-100 flex items-center gap-1.5">
-                      <Sparkles className="w-3 h-3 text-teal-600 shrink-0" />
+                    <div className="mt-2.5 text-xs text-teal-800 bg-teal-50/80 p-2 rounded-lg border border-teal-100 flex items-center gap-1.5 font-medium">
+                      <Sparkles className="w-3.5 h-3.5 text-teal-600 shrink-0" />
                       <span>
                         Matches {matchReasons.map(r => `"${r.matchedTerm}" in ${r.field}`).join(', ')}
                       </span>
@@ -451,57 +451,57 @@ export const FacultyDirectory: React.FC<FacultyDirectoryProps> = ({
                   )}
 
                   {hasPaperNote && (
-                    <div className="mt-2 text-[10px] text-amber-800 bg-amber-50 p-1.5 rounded border border-amber-200 flex items-center gap-1">
-                      <FileText className="w-3 h-3 text-amber-600" />
-                      <span className="truncate">Paper: {paperNotes[faculty.id]?.title}</span>
+                    <div className="mt-2.5 text-xs text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200 flex items-center gap-1.5">
+                      <FileText className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                      <span className="truncate font-medium">Paper: {paperNotes[faculty.id]?.title}</span>
                     </div>
                   )}
                 </div>
 
                 {/* Bottom Card Actions */}
-                <div className="mt-4 pt-3 border-t border-stone-line/70 flex items-center justify-between text-xs">
+                <div className="mt-5 pt-3.5 border-t border-stone-line/70 flex items-center justify-between text-xs sm:text-sm">
                   <button
                     onClick={(e) => handleCopyEmail(faculty.email, faculty.id, e)}
-                    className="flex items-center gap-1 text-[11px] text-ink-muted hover:text-ink-primary font-mono"
+                    className="flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink-primary font-mono cursor-pointer"
                     title="Click to copy email address"
                   >
                     {copiedId === faculty.id ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-teal-600" />
-                        <span className="text-teal-700">Copied!</span>
+                        <Check className="w-4 h-4 text-teal-600" />
+                        <span className="text-teal-700 font-semibold">Copied!</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3 h-3" />
+                        <Copy className="w-3.5 h-3.5" />
                         <span className="truncate max-w-[130px]">{faculty.email}</span>
                       </>
                     )}
                   </button>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-2">
                     <a
                       href={faculty.sourceUrl || `https://scholar.google.com/scholar?q=${encodeURIComponent(faculty.name + ' ' + faculty.institution)}`}
                       target="_blank"
                       rel="noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="p-1 text-ink-muted hover:text-teal-700 rounded transition-colors"
+                      className="p-1.5 text-ink-muted hover:text-teal-700 rounded-lg hover:bg-stone-hover transition-colors"
                       title="Verify publications & profile on Google Scholar"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <ExternalLink className="w-4 h-4" />
                     </a>
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         onPrepareEmail(faculty, paperNotes[faculty.id]);
                       }}
-                      className="px-2 py-1 bg-white hover:bg-stone-hover border border-stone-line text-ink-primary text-[11px] font-medium rounded shadow-subtle transition-all cursor-pointer"
+                      className="px-3 py-1.5 bg-white hover:bg-stone-hover border border-stone-line text-ink-primary text-xs font-semibold rounded-lg shadow-subtle hover:shadow-card transition-all cursor-pointer"
                       title="Compose targeted email in Email Studio"
                     >
                       Draft Email
                     </button>
                     <button
                       onClick={(e) => handleQuickAddToTracker(faculty, e)}
-                      className="p-1 text-ink-muted hover:text-teal-700 rounded"
+                      className="p-1.5 text-ink-muted hover:text-teal-700 rounded-lg hover:bg-stone-hover cursor-pointer"
                       title="Add to My Applications tracker"
                     >
                       <PlusCircle className="w-4 h-4" />

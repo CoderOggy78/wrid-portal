@@ -94,52 +94,52 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-ink-primary/40 backdrop-blur-xs">
       <div className="bg-white rounded-2xl border border-stone-line max-w-2xl w-full shadow-float overflow-hidden flex flex-col max-h-[80vh] animate-fade-in">
         {/* Search Input Bar */}
-        <div className="p-4 border-b border-stone-line flex items-center gap-3 bg-[#FAF8F5]">
-          <Search className="w-5 h-5 text-ink-muted shrink-0" />
+        <div className="p-4 sm:p-5 border-b border-stone-line flex items-center gap-3.5 bg-[#FAF8F5]">
+          <Search className="w-5 h-5 text-teal-700 shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search researchers, DRDO labs, keywords (e.g. 'Robotics', 'GNN', 'Materials')..."
-            className="flex-1 bg-transparent text-sm text-ink-primary outline-none font-medium placeholder:text-ink-muted"
+            className="flex-1 bg-transparent text-sm sm:text-base text-ink-primary outline-none font-medium placeholder:text-ink-muted"
           />
-          <div className="flex items-center gap-1.5">
-            <span className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-ink-muted bg-stone-hover rounded border border-stone-line">
+          <div className="flex items-center gap-2">
+            <span className="hidden sm:inline-block px-2 py-0.5 text-xs font-mono text-ink-muted bg-stone-hover rounded-md border border-stone-line font-semibold">
               ESC
             </span>
             <button
               onClick={handleClose}
-              className="p-1 text-ink-muted hover:text-ink-primary hover:bg-stone-hover rounded-md transition-colors"
+              className="p-1.5 text-ink-muted hover:text-ink-primary hover:bg-stone-hover rounded-lg transition-colors cursor-pointer"
               aria-label="Close search"
             >
-              <X className="w-4 h-4" />
+              <X className="w-5 h-5" />
             </button>
           </div>
         </div>
 
         {/* Results Body */}
-        <div className="p-4 overflow-y-auto space-y-4 text-xs">
+        <div className="p-4 sm:p-5 overflow-y-auto space-y-5 text-sm">
           {!q ? (
-            <div className="py-8 text-center space-y-1.5 text-ink-muted">
-              <Search className="w-8 h-8 text-ink-faint mx-auto stroke-1" />
-              <p className="font-medium text-ink-secondary">Search across the entire workspace</p>
-              <p className="text-[11px]">Type at least 2 characters to search 1,600+ faculty across IITs, IISc, NITs, IIITs & BITS, 50 DRDO labs, and guides.</p>
+            <div className="py-10 text-center space-y-2 text-ink-muted">
+              <Search className="w-10 h-10 text-ink-faint mx-auto stroke-1" />
+              <p className="font-semibold text-sm sm:text-base text-ink-secondary">Search across the entire workspace</p>
+              <p className="text-xs sm:text-sm text-ink-muted max-w-md mx-auto">Type keywords to search 1,600+ faculty across IITs, IISc, NITs, IIITs & BITS, 50 DRDO labs, and guides.</p>
             </div>
           ) : !hasResults ? (
-            <div className="py-8 text-center space-y-1 text-ink-muted">
-              <p className="font-semibold text-ink-primary">No results found for "{query}"</p>
-              <p className="text-[11px]">Try checking your spelling or searching for broad terms like "AI", "Physics", or "Systems".</p>
+            <div className="py-10 text-center space-y-1.5 text-ink-muted">
+              <p className="font-semibold text-sm sm:text-base text-ink-primary">No results found for "{query}"</p>
+              <p className="text-xs sm:text-sm">Try checking your spelling or searching for broad terms like "AI", "Physics", or "Systems".</p>
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-5">
               {/* Matching Faculty */}
               {matchingFaculty.length > 0 && (
-                <div className="space-y-1.5">
-                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-ink-muted px-2">
-                    IIT Faculty ({matchingFaculty.length})
+                <div className="space-y-2">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted px-2">
+                    Premier Faculty ({matchingFaculty.length})
                   </span>
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     {matchingFaculty.map((f) => (
                       <div
                         key={f.id}
@@ -147,18 +147,18 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                           onSelectFaculty(f);
                           handleClose();
                         }}
-                        className="p-2.5 rounded-lg hover:bg-stone-hover/80 transition-colors cursor-pointer flex items-center justify-between border border-transparent hover:border-stone-line"
+                        className="p-3 rounded-xl hover:bg-stone-hover/80 transition-colors cursor-pointer flex items-center justify-between border border-transparent hover:border-stone-line group"
                       >
-                        <div className="flex items-center gap-2.5">
-                          <GraduationCap className="w-4 h-4 text-teal-700 shrink-0" />
+                        <div className="flex items-center gap-3">
+                          <GraduationCap className="w-5 h-5 text-teal-700 shrink-0" />
                           <div>
-                            <span className="font-semibold text-ink-primary">{f.name}</span>
-                            <span className="text-ink-muted block text-[11px]">
+                            <span className="font-semibold text-sm sm:text-base text-ink-primary group-hover:text-teal-800 transition-colors">{f.name}</span>
+                            <span className="text-ink-muted block text-xs sm:text-sm">
                               {f.institution} • {f.department}
                             </span>
                           </div>
                         </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-ink-muted" />
+                        <ArrowRight className="w-4 h-4 text-ink-muted group-hover:text-teal-700 group-hover:translate-x-0.5 transition-all" />
                       </div>
                     ))}
                   </div>
@@ -167,11 +167,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
               {/* Matching DRDO Labs */}
               {matchingDrdo.length > 0 && (
-                <div className="space-y-1.5 pt-2 border-t border-stone-line/60">
-                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-ink-muted px-2">
+                <div className="space-y-2 pt-2 border-t border-stone-line/60">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted px-2">
                     DRDO Laboratories ({matchingDrdo.length})
                   </span>
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     {matchingDrdo.map((l) => (
                       <div
                         key={l.id}
@@ -179,18 +179,18 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                           onSelectDrdoLab(l);
                           handleClose();
                         }}
-                        className="p-2.5 rounded-lg hover:bg-stone-hover/80 transition-colors cursor-pointer flex items-center justify-between border border-transparent hover:border-stone-line"
+                        className="p-3 rounded-xl hover:bg-stone-hover/80 transition-colors cursor-pointer flex items-center justify-between border border-transparent hover:border-stone-line group"
                       >
-                        <div className="flex items-center gap-2.5">
-                          <Building2 className="w-4 h-4 text-teal-700 shrink-0" />
+                        <div className="flex items-center gap-3">
+                          <Building2 className="w-5 h-5 text-amber-600 shrink-0" />
                           <div>
-                            <span className="font-semibold text-ink-primary">{l.labName}</span>
-                            <span className="text-ink-muted block text-[11px]">
-                              {l.orgType} • {l.location}
+                            <span className="font-semibold text-sm sm:text-base text-ink-primary group-hover:text-teal-800 transition-colors">{l.labName}</span>
+                            <span className="text-ink-muted block text-xs sm:text-sm">
+                              {l.location} • {l.acronym}
                             </span>
                           </div>
                         </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-ink-muted" />
+                        <ArrowRight className="w-4 h-4 text-ink-muted group-hover:text-teal-700 group-hover:translate-x-0.5 transition-all" />
                       </div>
                     ))}
                   </div>
@@ -199,11 +199,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
               {/* Matching Guides */}
               {matchingGuides.length > 0 && (
-                <div className="space-y-1.5 pt-2 border-t border-stone-line/60">
-                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-ink-muted px-2">
+                <div className="space-y-2 pt-2 border-t border-stone-line/60">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted px-2">
                     Guides & Advice ({matchingGuides.length})
                   </span>
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     {matchingGuides.map((g) => (
                       <div
                         key={g.id}
@@ -211,18 +211,18 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                           onSelectGuide();
                           handleClose();
                         }}
-                        className="p-2.5 rounded-lg hover:bg-stone-hover/80 transition-colors cursor-pointer flex items-center justify-between border border-transparent hover:border-stone-line"
+                        className="p-3 rounded-xl hover:bg-stone-hover/80 transition-colors cursor-pointer flex items-center justify-between border border-transparent hover:border-stone-line group"
                       >
-                        <div className="flex items-center gap-2.5">
-                          <BookOpen className="w-4 h-4 text-teal-700 shrink-0" />
+                        <div className="flex items-center gap-3">
+                          <BookOpen className="w-5 h-5 text-teal-700 shrink-0" />
                           <div>
-                            <span className="font-semibold text-ink-primary">{g.title}</span>
-                            <span className="text-ink-muted block text-[11px]">
+                            <span className="font-semibold text-sm sm:text-base text-ink-primary group-hover:text-teal-800 transition-colors">{g.title}</span>
+                            <span className="text-ink-muted block text-xs sm:text-sm">
                               {g.category} • {g.readTime}
                             </span>
                           </div>
                         </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-ink-muted" />
+                        <ArrowRight className="w-4 h-4 text-ink-muted group-hover:text-teal-700 group-hover:translate-x-0.5 transition-all" />
                       </div>
                     ))}
                   </div>

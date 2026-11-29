@@ -71,31 +71,31 @@ export const ResearchRoadmap: React.FC = () => {
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-stone-line">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-stone-line">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-2xl font-serif-title font-semibold text-ink-primary">
+          <div className="flex items-center gap-3">
+            <h2 className="text-2xl sm:text-3xl font-serif-title font-semibold text-ink-primary">
               6-Week Research Preparation Roadmap
             </h2>
-            <span className="wispr-pill bg-teal-50 text-teal-800 border-teal-200 text-[11px] font-mono">
+            <span className="wispr-pill bg-teal-50 text-teal-800 border-teal-200 text-xs sm:text-sm font-mono font-semibold px-3 py-1">
               Self-Paced
             </span>
           </div>
-          <p className="text-xs text-ink-secondary mt-1 max-w-2xl">
+          <p className="text-sm text-ink-secondary mt-1.5 max-w-2xl leading-relaxed">
             A concrete, structured roadmap from zero to ready-to-apply. You can compress or extend this timeline based on your university winter break schedule. Check official fellowship deadlines from Day 1.
           </p>
         </div>
 
         {/* Overall Completion Metric */}
-        <div className="flex items-center gap-3 bg-white border border-stone-line rounded-xl p-3 shadow-subtle self-start sm:self-auto">
-          <div className="w-10 h-10 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center font-mono font-bold text-teal-800 text-xs">
+        <div className="flex items-center gap-3.5 bg-white border border-stone-line rounded-2xl p-3.5 shadow-subtle self-start sm:self-auto">
+          <div className="w-12 h-12 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center font-mono font-bold text-teal-800 text-sm">
             {progressPercentage}%
           </div>
           <div>
-            <span className="block text-xs font-semibold text-ink-primary">
+            <span className="block text-sm font-semibold text-ink-primary">
               {completedCount} of {totalTasks} Tasks Done
             </span>
-            <span className="text-[10px] text-ink-muted">
+            <span className="text-xs text-ink-muted">
               Auto-saved to local browser
             </span>
           </div>
