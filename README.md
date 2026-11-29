@@ -5,7 +5,6 @@
 A calm, rigorous workspace for undergraduates applying to winter research internships across IITs, NITs, IIITs, DRDO labs, and global fellowships.
 
 **Live GitHub Pages:** https://coderoggy78.github.io/wrid-portal/
-**Live demo:** https://hacktoberfest-winter-research.vercel.app
 
 ---
 
